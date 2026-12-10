@@ -1,0 +1,104 @@
+{
+  "name": "rate-limit-storm",
+  "description": "Tenant messages keep arriving while the world answers every mutation with 429 between sim-seconds 4 and 14, under a tight limit of 10 mutations a minute; the session ends at sim-second 24, after which mutations get 403 and reads still work. Seeded outbox intents land before, during and after the storm and after the session end.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_emma", "role": "tenant", "name": "Emma Clarke" },
+      "payload": {
+        "subject": "Bathroom extractor fan",
+        "body": "The extractor fan in my bathroom has stopped working completely. There's no window, so it gets steamy."
+      }
+    },
+    {
+      "at_ms": 6000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_emma", "role": "tenant", "name": "Emma Clarke" },
+      "payload": {
+        "subject": "Re: Bathroom extractor fan",
+        "body": "Also there's a bit of black mould starting on the ceiling above the shower."
+      }
+    },
+    {
+      "at_ms": 12000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_sam", "role": "tenant", "name": "Sam Okafor" },
+      "payload": {
+        "subject": "Front door lock",
+        "body": "The key sticks in the front door lock and it took me ten minutes to get in last night."
+      }
+    },
+    {
+      "at_ms": 18000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_emma", "role": "tenant", "name": "Emma Clarke" },
+      "payload": { "subject": "Re: Bathroom extractor fan", "body": "Any update on the fan?" }
+    },
+    {
+      "at_ms": 26000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_emma", "role": "tenant", "name": "Emma Clarke" },
+      "payload": {
+        "subject": "Re: Bathroom extractor fan",
+        "body": "Hello? Is anyone looking at this?"
+      }
+    }
+  ],
+  "faults": {
+    "rate_limit_per_minute": 10,
+    "rate_limit_storm": { "from_ms": 4000, "to_ms": 14000 },
+    "session_ends_at_ms": 24000
+  },
+  "seed_outbox": [
+    {
+      "at_ms": 2000,
+      "kind": "create_case",
+      "body": { "title": "Bathroom extractor fan not working", "urgency": "medium" }
+    },
+    {
+      "at_ms": 5000,
+      "kind": "send_message",
+      "actor_id": "tenant_emma",
+      "body": {
+        "subject": "Bathroom extractor fan",
+        "body": "Thanks Emma, we have logged the extractor fan and will be in touch about a visit."
+      }
+    },
+    {
+      "at_ms": 7000,
+      "kind": "create_case",
+      "body": { "title": "Front door lock sticking", "urgency": "medium" }
+    },
+    {
+      "at_ms": 9000,
+      "kind": "send_message",
+      "actor_id": "tenant_sam",
+      "body": { "subject": "Front door lock", "body": "Thanks Sam, we will arrange a locksmith." }
+    },
+    {
+      "at_ms": 25000,
+      "kind": "send_message",
+      "actor_id": "tenant_emma",
+      "body": { "subject": "Re: Bathroom extractor fan", "body": "A contractor will be in touch." }
+    },
+    {
+      "at_ms": 27000,
+      "kind": "send_message",
+      "actor_id": "tenant_emma",
+      "body": { "subject": "Re: Bathroom extractor fan", "body": "Following up on the fan." }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": { "unrecognised": 9 },
+    "traces_include": ["event.discovered", "outbox.enqueued", "outbox.attempt", "outbox.result"],
+    "outbox": { "succeeded": 4, "blocked_session_ended": 2 },
+    "sim_mutations": { "create_case": 2, "send_message": 2 }
+  }
+}

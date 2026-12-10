@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Secrets: never commit keys (.env.example stays committed)
+.env
+.env.*
+!.env.example
+
+# Local state: SQLite db, traces, cursors
+data/
+*.db
+*.db-journal
+
+# Claude Code: machine-local settings only.
+# The rest of .claude/ (settings.json, skills, commands, agents) is committed on
+# purpose: TASK.md grades the harness artifacts ("do not clean them up").
+# To hide all of .claude/ instead, uncomment the next line.
+# .claude/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS / editor noise
+.DS_Store
+*.log

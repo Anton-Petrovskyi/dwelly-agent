@@ -1,0 +1,8 @@
+# better-sqlite3 has no install script and sets `"gypfile": false` (it ships prebuilt binaries),
+# but bun ignores that flag, adds an implicit `node-gyp rebuild` and runs it because
+# better-sqlite3 is on bun's built-in trusted list; the rebuild fails on a normal machine.
+# `"trustedDependencies": []` is not stored in bun.lock, so it stops working after the first
+# install. Skip dependency lifecycle scripts instead; none of ours needs one. Remove this once
+# bun honours `gypfile: false`.
+[install]
+ignoreScripts = true
