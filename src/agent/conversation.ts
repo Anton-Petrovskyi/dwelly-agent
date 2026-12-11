@@ -9,7 +9,7 @@
 import { and, asc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Contractor } from "../core/contractor-choice";
-import { UNKNOWN_ROLE } from "../core/roles";
+import { canonicalRole, UNKNOWN_ROLE } from "../core/roles";
 import { modelView } from "../core/screen";
 import { sanitiseText } from "../core/screen-text";
 import type { Queryable } from "../db/client";
@@ -94,7 +94,7 @@ function inboundMessage(event: StoredEvent): Message {
   const { subject, body } = messageText(event.payload);
   const shown = subject === undefined ? {} : { subject: modelView(subject).text };
   return {
-    role: event.actorRole ?? UNKNOWN_ROLE,
+    role: canonicalRole(event.actorRole ?? UNKNOWN_ROLE),
     name: event.actorName ?? UNKNOWN_ROLE,
     channel: event.channel,
     ...shown,

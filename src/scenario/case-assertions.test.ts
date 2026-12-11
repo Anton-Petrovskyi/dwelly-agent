@@ -107,6 +107,21 @@ describe("case assertions", () => {
     ]);
   });
 
+  it("fails reasons_exclude when a decision traced a code the scenario rules out", () => {
+    const run = observation();
+    const routed = { reasons: ["ROUTE_LINKED_NEIGHBOUR"] };
+    recordTrace(run.db, { step: "route.decided", data: routed }, clock.now());
+
+    const results = checkExpectations(
+      { reasons_exclude: ["ROUTE_LINKED_NEIGHBOUR", "CASE_UPDATE_REPLY"] },
+      run,
+    );
+
+    expect(failures(results)).toEqual([
+      { name: "reasons_exclude", detail: "traced: ROUTE_LINKED_NEIGHBOUR" },
+    ]);
+  });
+
   it("checks whom we gave orders to and how each ended, in the order raised", () => {
     const run = observation();
     seedWorldCase(run.db, "case-1", "world-1");

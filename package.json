@@ -23,6 +23,7 @@
     "trace": "tsx --env-file-if-exists=.env src/trace/cli.ts",
     "api:docs": "tsx --env-file-if-exists=.env src/api-docs/main.ts",
     "ui": "tsx --env-file-if-exists=.env src/trace/ui/main.ts",
+    "ui:demo": "tsx --env-file-if-exists=.env src/trace/ui/demo-main.ts",
     "llm:check": "tsx --env-file-if-exists=.env src/llm/check.ts",
     "test:evals": "tsx --env-file-if-exists=.env tests/evals/run.ts"
   },

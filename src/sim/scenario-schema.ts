@@ -53,6 +53,8 @@ const actorScriptSchema = z.strictObject({
 const contractorBehaviourSchema = z.strictObject({
   response: z.enum(["accept", "decline", "silent"]),
   quote_gbp: z.number().nonnegative().optional(),
+  /** The text of the quote email sent with an accept; a canned one when left out. */
+  quote_message: z.string().min(1).optional(),
 });
 
 const stormSchema = z
@@ -73,6 +75,8 @@ export const scenarioSchema = z.strictObject({
   name: z.string().min(1),
   description: z.string().min(1),
   contractors: z.array(contractorSchema).min(1).optional(),
+  /** The `actor.role` contractors write with (default "contractor"); the live world sends "provider". */
+  contractor_role: z.string().min(1).optional(),
   timeline: z.array(timelineEntrySchema),
   actors: z.record(z.string(), actorScriptSchema).optional(),
   contractor_behaviour: z.record(z.string(), contractorBehaviourSchema).optional(),

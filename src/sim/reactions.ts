@@ -54,11 +54,14 @@ export function contractorDecision(
     return [workOrderEvent("work_order.declined", reaction, DECLINE_REASON)];
   }
   const quote = behaviour.quote_gbp ?? DEFAULT_QUOTE_GBP;
+  const body =
+    behaviour.quote_message ??
+    `Happy to take this on. It will be £${quote} all in. Let me know a time that suits.`;
   return [
     workOrderEvent("work_order.accepted", reaction),
     emailFrom(contractor, atMs, {
       subject: "Quote",
-      body: `Happy to take this on. It will be £${quote} all in. Let me know a time that suits.`,
+      body,
       case_id: workOrder.case_id,
     }),
   ];

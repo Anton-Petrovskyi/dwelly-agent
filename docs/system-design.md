@@ -120,10 +120,10 @@ flowchart LR
 
 **D6. Head-of-line FIFO and atomic claim.** *Origin: the Phase 1 reviewer showed an older PATCH could overwrite a newer one, and a message could overtake its `create_case`.*
 - **Problem:** retries reorder calls, and two dispatch passes could send one row twice.
-- **Decision:** rows go oldest first; a row waits behind older rows of its case; a row is sent only by the caller that moved it out of `pending` (`transition` with `onlyFrom`).
+- **Decision:** one queue for all cases: the oldest pending row is the head, and if it isn't due yet nothing behind it is sent; a row is sent only by the caller that moved it out of `pending` (`transition` with `onlyFrom`).
 - **How it solves it:** the newest PATCH always lands last, and a row claimed by someone else is skipped (`outbox-recovery.test.ts`: "skips a row another agent claimed").
-- **Why this way:** per-case order is all the world needs; a global order would stall unrelated cases.
-- **Cost:** one stuck row delays the rows behind it for that case.
+- **Why this way:** one global order is the simplest rule that keeps every case's calls in order, and at about 20 mutations a minute the wait is short.
+- **Cost:** one row waiting on a retry delays every row behind it, in all cases; a per-case queue would fix that at the cost of more code.
 
 **D7. One database per world.** *Origin of the `-dry` file: in Phase 7 we found that dry-run rows are final (`skipped_dry_run`), so going live needed a manual reset.*
 - **Problem:** a world reset brings a new token, and old cases, cursor and timers would mix with the new world.
@@ -313,7 +313,7 @@ Total spend: about $4.3 before the cost decision and $0.31 after it. No real sce
 - **The sim-speed estimate** assumes one speed and is clamped to 100×.
 - **Free-text parsing**: contractor availability is read by keyword lists.
 - **The escalation rate and the 3.5 Flash price** are unproven on live traffic.
-- **Head-of-line FIFO**: one stuck row delays its case.
+- **Head-of-line FIFO**: one row waiting on a retry delays every case behind it.
 - **More code than a prompt agent**: each new situation is a rule plus a test.
 
 **What to change after seeing the live world:**

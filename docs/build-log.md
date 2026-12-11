@@ -720,3 +720,25 @@ Scenario JSON only; no `src/` change.
 - I read the intro and diagram 2 against the pipeline. I fixed stale counts to the verified 887 tests / 109 files / 61 scenarios.
 - Agent finding: no policy path produces `case_open`; it is only the fallback for an unreadable stored stage.
 - Coordinator doc fix: `DIAGRAM.md` (A10 and the claim box) and D6 in `system-design.md` said "oldest first per case". The code (`headRow` in `src/world/outbox-store.ts`) uses one global head-of-line queue. Wording corrected.
+
+## Interview co-pilot prompt and outbox wording fix (coordinator, 2026-12-11)
+
+- Wrote `docs/interview-copilot-prompt.md`: a self-contained prompt for a chat with no repo access (task, API, architecture, state and reliability, stages, D-decisions, harness, weaknesses, production changes, live-change playbook). Facts taken from system-design, how-it-works, TASK, stages.ts and schema.ts.
+- Checked `headRow` in `src/world/outbox-store.ts`: one global queue ordered by `createdAt`, then rowid. Corrected the remaining "per case" wording in system-design D6 (decision, why, cost), the weaknesses list, how-it-works step 15, DIAGRAM.md §10 and ADR 0002.
+
+## P9-16 `bun run ui:demo` (implementer, verified by coordinator, 2026-12-11)
+
+- Brief: `docs/briefs/p9-16-demo-ui.md`. The implementer added `src/trace/ui/demo-ports.ts` (pure, 4 tests, written first) and `demo-main.ts` (one process, one read-only server per `data/demo/*.db`, showcase on 4040, then alphabetical), plus the `ui:demo` script and one line each in the README and demo-script.
+- Coordinator checks: read both files; `bun run check` → 110 files / 891 tests green, 0 `biome-ignore`. Stopped my old per-db viewers (4020, 4041–4052), then ran `bun run ui:demo` on the default ports: 4040, 4044 and 4052 answered 200. Stopped it afterwards.
+- `data/demo/` holds 13 scenario databases copied from temp folders (git-ignored).
+
+## P10-01 Live finding: contractors arrive as role `provider` (coordinator, 2026-12-11, live session)
+
+- Live run on world `5317030ac1a4` (`DRY_RUN=false`). `trace --surprises` showed 2 unknown event types (`session.started`, `case.acknowledged`) and extra payload keys (`reply_to`, `note`). Nothing failed and no outbox rows were unknown.
+- Reading case-1 in full showed every contractor event has `actor.role = "provider"`. Accept and decline worked, because they are matched by payload ids. Contractor messages were routed `ROUTE_LINKED_NEIGHBOUR` / `ROUTE_OWN_CASE` and got the reporter's `case_update` template. The £240 quote (evt_50, evt_636) was never recorded, the landlord was never asked, and the access question went unanswered. The quote-silence timer chased the quote and flagged the case (`QUOTE_SILENT_NEEDS_ATTENTION`).
+- With the user's approval, stopped the live agent. Brief: `docs/briefs/p10-01-provider-role.md` (normalise `provider` → contractor at the boundary and on read, a contractor-directory id guard, a surprise trace, and a regression scenario written first).
+- Noted for later, not in scope:
+  - the empathy line said "angry" to an anxious tenant (evt_62);
+  - "what can I do meanwhile" was never answered (evt_52);
+  - the gas draft said "we will come back to you on the number" right under the safety block (evt_171);
+  - the contractor's access question has no handling.

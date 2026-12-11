@@ -53,3 +53,4 @@ One brief, **one** coding agent, a scenario that reproduces it (`add-scenario`),
 - A case flagged `CREATE_CASE_UNKNOWN`? Its `POST /cases` got no clear answer (a timeout, a 5xx, or a restart mid-call), so the case may or may not exist in the world. It is never re-sent: the API has no lookup and no documented feed echo of a create. A person checks with the world.
 - Local rehearsal: `bun run sim` + `bun run db:reset` (the local sim restarts from cursor 0 with the same token) + `bun run agent`, or `bun run scenario <name>`.
 - Many kinds of case on one page: `bun run scenario showcase`, then `bun run ui --db <printed path>` (ten tenants in one world: closed jobs, flagged ones, gas, out of scope, an improvement).
+- All prepared scenarios side by side: `bun run ui:demo` serves every database in `data/demo/` at once, `showcase` on port 4040 and the others alphabetically on 4041 and up (`--dir`, `--port`). Ctrl+C stops all.

@@ -4,6 +4,7 @@
 // on the same row, which is what makes "exactly once across restarts" checkable.
 
 import { asc, eq, isNull } from "drizzle-orm";
+import { canonicalRole } from "../core/roles";
 import { writeCursor } from "../db/agent-state";
 import type { Db, Queryable } from "../db/client";
 import { events } from "../db/schema";
@@ -32,14 +33,22 @@ export function storeBatch(db: Db, batch: Batch, nowMs: number): StoreSummary {
   });
 }
 
-/** Stored events not yet processed, in feed order (a retry that is not due yet included). */
+/**
+ * Stored events not yet processed, in feed order (a retry that is not due yet included). Their
+ * roles are read as ours: a row stored before parseEvent normalised roles may say "provider".
+ */
 export function pendingEvents(db: Queryable): StoredEvent[] {
-  return db
+  const rows = db
     .select()
     .from(events)
     .where(isNull(events.processedAt))
     .orderBy(asc(events.cursor))
     .all();
+  return rows.map(withCanonicalRole);
+}
+
+function withCanonicalRole(event: StoredEvent): StoredEvent {
+  return event.actorRole === null ? event : { ...event, actorRole: canonicalRole(event.actorRole) };
 }
 
 /** One more failed try: the event stays pending until `retryAtMs`. */

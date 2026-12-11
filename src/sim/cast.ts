@@ -11,6 +11,7 @@ type Schemas = components["schemas"];
 
 // ASSUMED: a landlord exists even when the timeline never shows one, so POST /cases has someone to notify.
 const DEFAULT_LANDLORD: Actor = { id: "landlord", role: "landlord", name: "The landlord" };
+const DEFAULT_CONTRACTOR_ROLE = "contractor";
 
 export class Cast {
   readonly contractors: Schemas["Contractor"][];
@@ -60,7 +61,7 @@ export class Cast {
     for (const contractor of this.contractors) {
       this.actors.set(contractor.id, {
         id: contractor.id,
-        role: "contractor",
+        role: this.scenario.contractor_role ?? DEFAULT_CONTRACTOR_ROLE,
         name: contractor.name,
       });
     }

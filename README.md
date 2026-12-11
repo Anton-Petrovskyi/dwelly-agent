@@ -31,6 +31,7 @@ bun run agent                   # terminal 2: the agent loop
 
 bun run scenario gas-leak       # sim + agent + the scenario's expect checks, offline fixtures
 bun run ui                      # trace pages (port 4020): why the agent did each step
+bun run ui:demo                 # every db in data/demo at once, one port each from 4040 (showcase first; --dir, --port)
 bun run api:docs                # Swagger UI + proxy on 127.0.0.1:8088 ("Try it out" works; --port, --target; token from WORLD_TOKEN)
 bun run trace [eventId|caseId]  # the same as text; --json, --db <path>
 bun run trace --surprises       # what went other than assumed: unknown types, odd payloads, odd world answers, flagged cases

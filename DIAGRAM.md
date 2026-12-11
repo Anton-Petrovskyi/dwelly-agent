@@ -899,7 +899,7 @@ flowchart TD
 - **Single-instance lock:** `<db>.lock` holds our pid; a second agent stops, a dead owner's lock is taken over.
 - **Intent row:** written in the same transaction as the decision, with a unique key from its cause: `evt_1:create_case`, `raise:case-1/wo-1:create_work_order`, `timer:<id>:message:…`. Handling the same event again queues nothing new.
 - **`DRY_RUN`:** rows are recorded but never sent, in a separate `-dry` database, so going live starts clean.
-- **Claim:** oldest row first; a row waits behind older rows of its case; a row is sent only by whoever moved it out of `pending`.
+- **Claim:** oldest pending row first, one queue for all cases (if it isn't due, nothing behind it goes); a row is sent only by whoever moved it out of `pending`.
 - **Token bucket:** our own budget of mutations per minute (`MUTATIONS_PER_MINUTE`), since the world's limit is unknown.
 - **HTTP call:** the world id is filled in now (our `case-1` becomes the world's id).
 - **succeeded:** the hook stores the world's case or order id.

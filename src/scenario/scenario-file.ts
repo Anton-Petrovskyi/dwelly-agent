@@ -78,6 +78,8 @@ const expectSchema = z.strictObject({
   model_calls: countRangeSchema.optional(),
   /** Reason codes some decision (route, policy, contractor stage, timer) must have traced. */
   reasons_include: z.array(z.string().min(1)).optional(),
+  /** Reason codes no decision may have traced (a wrong route, a wrong reply). */
+  reasons_exclude: z.array(z.string().min(1)).optional(),
   /** Our work orders by contractor id, with the status each ended in; exact, in raise order. */
   work_orders: z.record(z.string().min(1), z.enum(workOrders.status.enumValues)).optional(),
   /** The world's final record of our cases, by our case id. */

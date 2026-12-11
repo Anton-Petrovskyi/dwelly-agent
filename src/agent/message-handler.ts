@@ -38,7 +38,7 @@ import { flagMissingLandlord, type JobContext, jobContextFor } from "./job-conte
 import { replyNotForUs } from "./not-for-us-reply";
 import { prepareActions } from "./outgoing";
 import { routeMessage } from "./router";
-import { namedWorldCaseId, roleOf, workOrderCasesOf } from "./sender";
+import { namedWorldCaseId, roleOf, withDirectoryRole, workOrderCasesOf } from "./sender";
 
 const UNDERSTAND_STEP = "llm.understand";
 /** Tries at understanding one message, across turns, before a person is asked to look. */
@@ -59,7 +59,8 @@ export type MessageServices = {
 };
 
 export function messageHandler(services: MessageServices): Handler {
-  return async (event, ctx) => {
+  return async (received, ctx) => {
+    const event = withDirectoryRole(received, services.directory.list(), ctx.trace);
     const context = caseContextFor(ctx.db, event);
     const byCode = await readByCode(services, { event, ctx, context });
     if (byCode !== undefined) {

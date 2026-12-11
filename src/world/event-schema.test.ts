@@ -103,3 +103,33 @@ describe("parseEvent: what differs from the spec", () => {
     });
   });
 });
+
+describe("parseEvent actor roles", () => {
+  const fromProvider = {
+    ...VALID_EVENT,
+    actor: { id: "c_B", role: "provider", name: "Thames & Vale Plumbing" },
+  };
+
+  it('reads the live world\'s "provider" as a contractor and records it as a surprise', () => {
+    const result = parseEvent(fromProvider);
+
+    expect(result.ok && result.event.actor?.role).toBe("contractor");
+    expect(result.ok && result.issues).toEqual(['role "provider" read as contractor']);
+  });
+
+  it("never trusts a missing role: it stays unknown, with no alias recorded", () => {
+    const result = parseEvent({ ...VALID_EVENT, actor: { id: "x-1", name: "Someone" } });
+
+    expect(result.ok && result.event.actor?.role).toBe("unknown");
+    expect(result.ok && result.issues).toEqual(["actor.role is missing"]);
+  });
+
+  it('leaves a role sent as "unknown" unknown', () => {
+    const actor = { id: "x-1", role: "unknown", name: "Someone" };
+
+    const result = parseEvent({ ...VALID_EVENT, actor });
+
+    expect(result.ok && result.event.actor?.role).toBe("unknown");
+    expect(result.ok && result.issues).toEqual([]);
+  });
+});

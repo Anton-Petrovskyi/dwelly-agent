@@ -106,15 +106,26 @@ export function countProblems(what: string, want: MessagesExpect[string]["count"
 }
 
 export function reasonsInclude(codes: string[], run: Observation): AssertionResult {
+  const traced = tracedReasons(run);
+  const missing = codes.filter((code) => !traced.has(code));
+  const problems = missing.length === 0 ? [] : [`missing: ${missing.join(", ")}`];
+  return result("reasons_include", problems, `all ${codes.length} reasons traced`);
+}
+
+export function reasonsExclude(codes: string[], run: Observation): AssertionResult {
+  const traced = tracedReasons(run);
+  const found = codes.filter((code) => traced.has(code));
+  const problems = found.length === 0 ? [] : [`traced: ${found.join(", ")}`];
+  return result("reasons_exclude", problems, `none of ${codes.length} reasons traced`);
+}
+
+function tracedReasons(run: Observation): Set<string> {
   const rows = run.db
     .select({ data: traces.data })
     .from(traces)
     .where(inArray(traces.step, DECISION_STEPS))
     .all();
-  const traced = new Set(rows.flatMap((row) => reasonsOf(row.data)));
-  const missing = codes.filter((code) => !traced.has(code));
-  const problems = missing.length === 0 ? [] : [`missing: ${missing.join(", ")}`];
-  return result("reasons_include", problems, `all ${codes.length} reasons traced`);
+  return new Set(rows.flatMap((row) => reasonsOf(row.data)));
 }
 
 function reasonsOf(data: unknown): string[] {

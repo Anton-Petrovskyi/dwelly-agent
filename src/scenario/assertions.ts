@@ -12,6 +12,7 @@ import {
   casesAsExpected,
   countProblems,
   messagesAsExpected,
+  reasonsExclude,
   reasonsInclude,
   workOrdersAsExpected,
 } from "./case-assertions";
@@ -69,6 +70,7 @@ const CHECKS: Checks = {
   messages: (expected, run) => messagesAsExpected(expected, run),
   model_calls: (expected, run) => modelCalls(expected, run),
   reasons_include: (codes, run) => reasonsInclude(codes, run),
+  reasons_exclude: (codes, run) => reasonsExclude(codes, run),
   work_orders: (expected, run) => workOrdersAsExpected(expected, run),
   world_cases: (expected, run) => worldCasesAsExpected(expected, run),
   world_work_orders: (expected, run) => worldWorkOrdersAsExpected(expected, run),

@@ -3,10 +3,12 @@
 // or nameless actor from the live world would silently drop a real tenant message. Only the
 // fields we cannot work without are strict (an actor needs its id); the rest is accepted,
 // filled with a visible placeholder if missing, and listed in `issues` for the trace, together
-// with any payload field that differs from what we assumed (payload-shape.ts).
+// with any payload field that differs from what we assumed (payload-shape.ts). A role label the
+// world uses for one of ours ("provider") is read as ours here, once, for every consumer.
 // A malformed event becomes a result, never an exception, so it cannot crash the poll loop.
 
 import { z } from "zod";
+import { canonicalRole } from "../core/roles";
 import type { components } from "./openapi.gen";
 import { payloadIssues } from "./payload-shape";
 
@@ -72,7 +74,7 @@ function withPlaceholders(actor: ReceivedActor | null): SpecActor | null {
   }
   return {
     id: actor.id,
-    role: actor.role ?? MISSING_ACTOR.role,
+    role: canonicalRole(actor.role ?? MISSING_ACTOR.role),
     name: actor.name ?? MISSING_ACTOR.name,
   };
 }
@@ -88,6 +90,7 @@ function unexpectedShape(event: ReceivedEvent): string[] {
   return [
     ...issues,
     ...missingActorFields(event.actor),
+    ...aliasedRole(event.actor),
     ...payloadIssues(event.type, event.payload),
   ];
 }
@@ -98,4 +101,13 @@ function missingActorFields(actor: ReceivedActor | null): string[] {
   }
   const fields = (["role", "name"] as const).filter((field) => actor[field] == null);
   return fields.map((field) => `actor.${field} is missing`);
+}
+
+/** A role label read as one of ours, e.g. `role "provider" read as contractor`. */
+function aliasedRole(actor: ReceivedActor | null): string[] {
+  const role = actor?.role;
+  if (role == null || canonicalRole(role) === role) {
+    return [];
+  }
+  return [`role "${role}" read as ${canonicalRole(role)}`];
 }
