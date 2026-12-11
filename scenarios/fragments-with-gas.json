@@ -1,0 +1,77 @@
+{
+  "name": "fragments-with-gas",
+  "description": "A tenant writes 'hi', then a second later 'I can smell gas'. The safety keywords match, so the two are read together at once, with no quiet-window wait: the first and only reply carries the gas safety block and the National Gas Emergency number, and the case goes to the gas emergency service, never a contractor.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_noah",
+        "role": "tenant",
+        "name": "Noah Price"
+      },
+      "payload": {
+        "body": "hi"
+      }
+    },
+    {
+      "at_ms": 2000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_noah",
+        "role": "tenant",
+        "name": "Noah Price"
+      },
+      "payload": {
+        "body": "I can smell gas"
+      }
+    }
+  ],
+  "understandings": [
+    {
+      "body": "hi\nI can smell gas",
+      "understanding": {
+        "issue_summary": "The tenant can smell gas.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "gas",
+        "urgency_rationale": "Suspected gas leak: risk to life, escalate to the gas emergency line.",
+        "urgency": "emergency",
+        "recommended_path": "external_emergency",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "escalated_external",
+        "urgency": "emergency",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_noah": {
+        "count": 1,
+        "first_includes": ["0800 111 999", "no flames"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 1
+    },
+    "reasons_include": [
+      "FRAGMENTS_MERGED",
+      "HOLD_SKIPPED_SAFETY_KEYWORD",
+      "SAFETY_FIRST_GAS",
+      "EXTERNAL_NEVER_WORK_ORDER"
+    ]
+  }
+}

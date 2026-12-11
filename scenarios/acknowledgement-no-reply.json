@@ -1,0 +1,110 @@
+{
+  "name": "acknowledgement-no-reply",
+  "description": "Every message we send gets a reply, so a thank-you must not be answered: the tenant's 'thanks!' (as a reply and again later) gets no new message, or the two sides would ping-pong forever. Code reads a pure thanks itself (ACK_FILTERED): no model call. The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_emma",
+        "role": "tenant",
+        "name": "Emma Clarke"
+      },
+      "payload": {
+        "subject": "Extractor fan",
+        "body": "The extractor fan in my bathroom has stopped working. It's a windowless bathroom so it steams up badly."
+      },
+      "understanding": {
+        "issue_summary": "The extractor fan in a windowless bathroom has stopped working.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Damp risk, no immediate hazard: routine electrician.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 31000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_emma",
+        "role": "tenant",
+        "name": "Emma Clarke"
+      },
+      "payload": {
+        "subject": "Re: Extractor fan",
+        "body": "Thanks so much, that's great!"
+      },
+      "understanding": {
+        "issue_summary": "The tenant says thanks.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Acknowledgement only.",
+        "urgency": "medium",
+        "recommended_path": "need_more_info",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "pleased",
+        "injection_attempt": false,
+        "requires_response": false,
+        "related_case_id": "case-1"
+      }
+    }
+  ],
+  "actors": {
+    "tenant_emma": {
+      "replies": ["Thanks so much, that's great!"]
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 9
+    },
+    "outbox": {
+      "succeeded": 6
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 4,
+      "create_work_order": 1
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_emma": {
+        "count": 3,
+        "includes": ["Bright Spark Electrical"]
+      },
+      "c_C": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "ACK_FILTERED",
+      "NO_REPLY_ACKNOWLEDGEMENT",
+      "CONTRACTOR_CHOSEN",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_C": "accepted"
+    }
+  }
+}

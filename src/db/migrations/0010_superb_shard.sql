@@ -1,0 +1,1 @@
+ALTER TABLE `case_messages` ADD `empathy` integer DEFAULT false NOT NULL;

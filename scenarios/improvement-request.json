@@ -1,0 +1,124 @@
+{
+  "name": "improvement-request",
+  "description": "A tenant asks for a dishwasher to be installed. Nothing is broken, so it is an improvement for the landlord to decide: no world case, no contractor, no spend asked for. The landlord, who wrote earlier, gets one message stating the request; the tenant is told it has gone to the landlord. The landlord's answer goes to a person (IMPROVEMENT_LANDLORD_REPLIED); the agent books nothing.",
+  "timeline": [
+    {
+      "at_ms": 500,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "landlord_marg",
+        "role": "landlord",
+        "name": "Margaret Whitlow"
+      },
+      "payload": {
+        "subject": "My flats",
+        "body": "Hello, Margaret Whitlow here, I own Flat 4 at 22 Canal Street. Do keep me in the loop on anything there."
+      },
+      "understanding": {
+        "issue_summary": "The landlord introduces herself and asks to be kept informed.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "No problem reported.",
+        "urgency": "low",
+        "recommended_path": "need_more_info",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": false,
+        "message_kind": "case_follow_up"
+      }
+    },
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_nadia",
+        "role": "tenant",
+        "name": "Nadia Haddad"
+      },
+      "payload": {
+        "subject": "Dishwasher?",
+        "body": "Hi, the kitchen has space and plumbing for a dishwasher but there isn't one. Could you install a dishwasher? It would make a big difference with two kids. Flat 4, 22 Canal Street."
+      },
+      "understanding": {
+        "issue_summary": "The tenant asks for a dishwasher to be installed in the kitchen.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "A wish for something new; nothing is broken.",
+        "urgency": "low",
+        "recommended_path": "improvement_request",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "actors": {
+    "landlord_marg": {
+      "replies": [
+        "Happy to consider a dishwasher - can someone call me to discuss models and cost?"
+      ],
+      "silent_after_script": true
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to consider a dishwasher - can someone call me to discuss models and cost?",
+      "understanding": {
+        "issue_summary": "The landlord is open to a dishwasher and wants a call about models and cost.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "An improvement, not a fault.",
+        "urgency": "low",
+        "recommended_path": "improvement_request",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "message_kind": "case_follow_up"
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 5
+    },
+    "outbox": {
+      "succeeded": 3
+    },
+    "sim_mutations": {
+      "send_message": 3
+    },
+    "cases": {
+      "case-1": {
+        "stage": "improvement_request",
+        "urgency": "low",
+        "in_world": false
+      }
+    },
+    "messages": {
+      "tenant_nadia": {
+        "count": 2,
+        "first_includes": ["decision for your landlord", "passed your request on"],
+        "includes": ["looking at this personally"]
+      },
+      "landlord_marg": {
+        "count": 1,
+        "includes": ["dishwasher", "not a repair", "nothing will be arranged until you decide"]
+      }
+    },
+    "reasons_include": ["IMPROVEMENT_PASSED_TO_LANDLORD", "IMPROVEMENT_LANDLORD_REPLIED"],
+    "work_orders": {}
+  }
+}

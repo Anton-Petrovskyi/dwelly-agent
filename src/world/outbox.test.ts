@@ -197,7 +197,7 @@ describe("outbox traces", () => {
     );
   });
 
-  it("stamps traces with the causing event's sim time", async () => {
+  it("stamps the enqueue with the causing event's sim time and the send with the newest one", async () => {
     const { db, outbox } = fakeOutbox([Response.json(CASE_BODY, { status: 201 })]);
     const events = [
       worldEvent("evt_1", 1, { sim_ms: 4_000 }),
@@ -209,7 +209,8 @@ describe("outbox traces", () => {
     await outbox.dispatchDue();
 
     const outboxTraces = tracesFor(db, "evt_1").filter((trace) => trace.step.startsWith("outbox."));
-    expect(outboxTraces.map((trace) => trace.simMs)).toEqual([4_000, 4_000, 4_000]);
+    // No sim clock given: the send happens no earlier than the newest event we have stored.
+    expect(outboxTraces.map((trace) => trace.simMs)).toEqual([4_000, 70_000, 70_000]);
   });
 
   it("uses the latest sim time seen for a row that no event caused", () => {

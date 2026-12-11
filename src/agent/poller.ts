@@ -6,7 +6,7 @@
 
 import type { Logger } from "pino";
 import { z } from "zod";
-import { readCursor } from "../db/agent-state";
+import { markCaughtUp, readCursor } from "../db/agent-state";
 import type { Db } from "../db/client";
 import { describeError } from "../lib/describe-error";
 import { recordTrace } from "../trace/store";
@@ -46,7 +46,8 @@ export async function pollOnce({ db, client, now, logger }: PollDeps): Promise<P
     stopOnWorldReset(db, { storedCursor: after, nextCursor: page.nextCursor }, now());
   }
   if (page.events.length === 0 && page.nextCursor === after) {
-    return NOTHING_NEW; // nothing to write
+    markCaughtUp(db, now()); // the backlog is read: sim-time estimates start from here
+    return NOTHING_NEW;
   }
   const summary = storeBatch(db, page, now());
   logger.debug({ after, nextCursor: page.nextCursor, ...summary }, "polled events");

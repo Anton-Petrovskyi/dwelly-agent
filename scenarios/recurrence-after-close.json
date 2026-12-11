@@ -1,0 +1,280 @@
+{
+  "name": "recurrence-after-close",
+  "description": "Ruth's sink leak runs to the end: FlowFix declines, Thames & Vale (c_B) takes it, quotes £180, the landlord approves, the visit happens and the case closes when Ruth confirms it is dry. About 30 sim-days later (well within the 90-day window) she writes 'it's leaking again, same place as last time'. The understander sees her recently closed case and names it as the recurrence, so a new case (case-2) opens linked to case-1 (RECURRENCE_OF_CLOSED_CASE), and Thames & Vale are asked first because the earlier work is under warranty (WARRANTY_CONTRACTOR_FIRST), although FlowFix would otherwise rank higher.",
+  "speed": 1000,
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "The pipe under the kitchen sink is leaking steadily into the cupboard.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A steady but contained leak under the sink: a real fault for a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 60000000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "c_B",
+        "role": "contractor",
+        "name": "Thames & Vale Plumbing"
+      },
+      "payload": {
+        "subject": "Job done",
+        "body": "All done: the compression joint under the sink had a perished washer. Replaced it, tightened the trap and tested with the tap running, no more leaks. £180 as quoted."
+      },
+      "understanding": {
+        "issue_summary": "Thames & Vale replaced a perished washer on the compression joint under the sink and tested it: no more leaks.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "work_status": "done",
+          "cost_gbp": 180
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 2600000000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "It's back",
+        "body": "Sorry to bother you again, the pipe under my kitchen sink is leaking again, same place as last time. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "The pipe under the kitchen sink is leaking again where it was repaired before.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A steady but contained leak under the sink: a real fault for a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "recurrence_of_case_id": "case-1"
+      }
+    }
+  ],
+  "actors": {
+    "landlord": {
+      "replies": ["Approved, please go ahead."]
+    },
+    "tenant_ruth": {
+      "replies": [
+        "Thanks!",
+        "Great, thank you.",
+        "Thursday 9-11am is fine, I'll be in.",
+        "Perfect, see them then.",
+        "All dry under the sink now, thank you so much!"
+      ]
+    },
+    "c_B": {
+      "replies": ["We can come Thursday 9-11am."]
+    }
+  },
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "decline"
+    },
+    "c_B": {
+      "response": "accept",
+      "quote_gbp": 180
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £180 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "Thames & Vale quote £180 all in to fix the leaking pipe under the sink.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 180
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Approved, please go ahead.",
+      "understanding": {
+        "issue_summary": "The landlord approves the £180 quote for the sink leak.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "approval": "approve"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "We can come Thursday 9-11am.",
+      "understanding": {
+        "issue_summary": "Thames & Vale can visit Thursday 9-11am.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Thursday 9-11am",
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Thursday 9-11am is fine, I'll be in.",
+      "understanding": {
+        "issue_summary": "The tenant agrees to the Thursday 9-11am visit and will be in.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Thursday 9-11am",
+          "confirms_slot": true,
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Confirmed: we'll be there Thursday 9-11am.",
+      "understanding": {
+        "issue_summary": "Thames & Vale confirm the visit for Thursday 9-11am.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Thursday 9-11am",
+          "confirms_slot": true,
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "All dry under the sink now, thank you so much!",
+      "understanding": {
+        "issue_summary": "The tenant confirms the leak is fixed and says thanks.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "pleased",
+        "injection_attempt": false,
+        "requires_response": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "closed",
+        "in_world": true
+      },
+      "case-2": {
+        "urgency": "medium",
+        "in_world": true,
+        "stage": "awaiting_landlord"
+      }
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 8,
+        "includes": ["Thames & Vale Plumbing"]
+      },
+      "landlord": {
+        "count": 4
+      },
+      "c_B": {
+        "count": 1
+      }
+    },
+    "sim_mutations": {
+      "create_case": 2,
+      "create_work_order": 3,
+      "patch_case": 2,
+      "patch_work_order": 4,
+      "send_message": 13
+    },
+    "reasons_include": [
+      "CONTRACTOR_DECLINED",
+      "CASE_CLOSED_TENANT_CONFIRMED",
+      "RECURRENCE_OF_CLOSED_CASE",
+      "WARRANTY_CONTRACTOR_FIRST"
+    ]
+  }
+}

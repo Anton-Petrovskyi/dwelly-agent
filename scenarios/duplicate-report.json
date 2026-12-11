@@ -1,0 +1,104 @@
+{
+  "name": "duplicate-report",
+  "description": "The same tenant reports the same dripping tap twice. The second report stays on the same case: no second POST /cases, just an update reply. The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend. It's getting louder at night."
+      },
+      "understanding": {
+        "issue_summary": "The hot kitchen tap has been dripping since the weekend.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Minor plumbing fault, routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 61000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping tap (again)",
+        "body": "Reporting this again in case it got lost: my kitchen hot tap keeps dripping and it's louder every night."
+      },
+      "understanding": {
+        "issue_summary": "The hot kitchen tap is still dripping, reported again.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Minor plumbing fault, routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "related_case_id": "case-1"
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 10
+    },
+    "outbox": {
+      "succeeded": 7
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 5,
+      "create_work_order": 1
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_priya": {
+        "count": 4,
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "c_A": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "ROUTE_OWN_CASE",
+      "CASE_UPDATE_REPLY",
+      "CONTRACTOR_CHOSEN",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_A": "accepted"
+    }
+  }
+}

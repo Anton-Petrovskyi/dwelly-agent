@@ -2,11 +2,13 @@
 // Lenient on purpose: an envelope we reject is skipped, so one surprise `channel`, date format
 // or nameless actor from the live world would silently drop a real tenant message. Only the
 // fields we cannot work without are strict (an actor needs its id); the rest is accepted,
-// filled with a visible placeholder if missing, and listed in `issues` for the trace.
+// filled with a visible placeholder if missing, and listed in `issues` for the trace, together
+// with any payload field that differs from what we assumed (payload-shape.ts).
 // A malformed event becomes a result, never an exception, so it cannot crash the poll loop.
 
 import { z } from "zod";
 import type { components } from "./openapi.gen";
+import { payloadIssues } from "./payload-shape";
 
 type SpecEvent = components["schemas"]["Event"];
 type SpecActor = NonNullable<SpecEvent["actor"]>;
@@ -83,7 +85,11 @@ function unexpectedShape(event: ReceivedEvent): string[] {
   if (!isoDateTime.safeParse(event.occurred_at).success) {
     issues.push(`occurred_at "${event.occurred_at}" is not an ISO date-time`);
   }
-  return [...issues, ...missingActorFields(event.actor)];
+  return [
+    ...issues,
+    ...missingActorFields(event.actor),
+    ...payloadIssues(event.type, event.payload),
+  ];
 }
 
 function missingActorFields(actor: ReceivedActor | null): string[] {

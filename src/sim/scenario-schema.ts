@@ -2,8 +2,9 @@
 // say and when, how each contractor answers a work order, and which faults to inject.
 // Keeping scenarios as JSON (validated here) means a new test case needs no new code.
 // Objects are strict, so a typo in a scenario file fails loudly instead of being ignored.
-// The runner's keys (`expect`, `seed_outbox`) are the runner's business: src/scenario
-// validates them strictly, the sim only lets them through.
+// The runner's keys (`expect`, `seed_outbox`, `understandings`, `llm_outage`, a timeline entry's
+// `understanding`) are the runner's business: src/scenario validates them strictly, the sim
+// only lets them through.
 
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
@@ -29,17 +30,24 @@ const contractorSchema: z.ZodType<Contractor> = z.strictObject({
   availability: z.string(),
 });
 
-const timelineEntrySchema = z.strictObject({
+export const timelineEntrySchema = z.strictObject({
   at_ms: z.number().int().nonnegative(),
   type: z.string().min(1),
   channel: z.enum(["email", "system"]),
   actor: actorSchema.nullable(),
   payload: z.record(z.string(), z.unknown()),
+  /** The runner's scripted LLM answer for this message; see src/scenario/scenario-file.ts. */
+  understanding: z.unknown().optional(),
 });
 
 const actorScriptSchema = z.strictObject({
   /** Replies used in order, one per message the agent sends; then a canned reply. */
   replies: z.array(z.string().min(1)).optional(),
+  /**
+   * True: once the scripted replies run out, the actor sends nothing more. The spec says every
+   * message gets a reply; this models a person whose reply never comes within the run.
+   */
+  silent_after_script: z.boolean().optional(),
 });
 
 const contractorBehaviourSchema = z.strictObject({
@@ -69,12 +77,21 @@ export const scenarioSchema = z.strictObject({
   actors: z.record(z.string(), actorScriptSchema).optional(),
   contractor_behaviour: z.record(z.string(), contractorBehaviourSchema).optional(),
   faults: faultsSchema.optional(),
+  /**
+   * Sim-ms per wall-ms the world runs at (default 1); `--speed` overrides it. A scenario that
+   * waits on sim-minute timers runs fast so it plays out in a few virtual seconds.
+   */
+  speed: z.number().positive().optional(),
   /** Sim-ms between an agent's request and the world's reaction to it. */
   reaction_delay_ms: z.number().int().nonnegative().optional(),
   /** The runner's checks; see src/scenario/scenario-file.ts. */
   expect: z.unknown().optional(),
   /** The runner's test-only outbox seeds; see src/scenario/scenario-file.ts. */
   seed_outbox: z.unknown().optional(),
+  /** The runner's scripted LLM answers for messages the world writes; see scenario-file.ts. */
+  understandings: z.unknown().optional(),
+  /** The runner's scripted model outage; see src/scenario/scenario-file.ts. */
+  llm_outage: z.unknown().optional(),
 });
 
 export type Scenario = z.output<typeof scenarioSchema>;

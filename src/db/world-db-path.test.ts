@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { worldDbPath } from "./world-db-path";
 
-const WORLD = { dataDir: "data", worldUrl: "http://world.test", worldToken: "token-a" };
+const WORLD = {
+  dataDir: "data",
+  worldUrl: "http://world.test",
+  worldToken: "token-a",
+  dryRun: false,
+};
 
 describe("worldDbPath", () => {
   it("gives the same path for the same url and token", () => {
@@ -17,5 +22,12 @@ describe("worldDbPath", () => {
 
     expect(path).toMatch(/^data\/world-[0-9a-f]{12}\.db$/);
     expect(path).not.toContain("token-a");
+  });
+
+  it("keeps a dry run in its own file, so going live starts from a clean database", () => {
+    const live = worldDbPath(WORLD);
+    const dry = worldDbPath({ ...WORLD, dryRun: true });
+
+    expect(dry).toBe(live.replace(/\.db$/, "-dry.db"));
   });
 });

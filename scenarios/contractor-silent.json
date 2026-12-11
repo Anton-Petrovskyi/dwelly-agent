@@ -1,0 +1,87 @@
+{
+  "name": "contractor-silent",
+  "description": "FlowFix never answers the leak order. After an hour of sim time (high urgency) we chase once; after another hour we let them go with a courtesy note, tell the tenant about the delay, and Thames & Vale gets the order and accepts. The world runs at 1000x so the waits play out quickly. The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
+  "speed": 1000,
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and my downstairs neighbour says a damp patch has appeared on their kitchen ceiling. I've put a bowl under it. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "A leak under the kitchen sink has reached the ceiling of the flat below.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "The leak has reached another flat's ceiling: damage grows within a day, a plumber is needed promptly.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "silent"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 11
+    },
+    "outbox": {
+      "succeeded": 10
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 7,
+      "create_work_order": 2
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "high",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 4,
+        "includes": ["Thames & Vale Plumbing"]
+      },
+      "c_A": {
+        "count": 2,
+        "first_includes": ["haven't heard back"],
+        "includes": ["reassigned"]
+      },
+      "c_B": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "CHASE_CONTRACTOR_SILENT",
+      "ABANDON_CONTRACTOR_SILENT",
+      "TENANT_TOLD_OF_DELAY",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_A": "abandoned",
+      "c_B": "accepted"
+    }
+  }
+}

@@ -3,12 +3,20 @@
 // assertion is one schema key plus one entry; checkExpectations never changes. Each check
 // returns { name, pass, detail }. Counts are exact: a key the scenario leaves out must be zero.
 
-import { count, inArray } from "drizzle-orm";
+import { count, eq, inArray } from "drizzle-orm";
 import { OUTCOME_STEPS } from "../agent/process";
 import { readCursor } from "../db/agent-state";
 import type { Db } from "../db/client";
 import { events, outbox, traces } from "../db/schema";
+import {
+  casesAsExpected,
+  countProblems,
+  messagesAsExpected,
+  reasonsInclude,
+  workOrdersAsExpected,
+} from "./case-assertions";
 import type { ScenarioExpect } from "./scenario-file";
+import { worldCasesAsExpected, worldWorkOrdersAsExpected } from "./world-assertions";
 
 const UNPROCESSED = "unprocessed";
 
@@ -22,6 +30,21 @@ export type Observation = {
   simEvents: { id: string; cursor: number }[];
   /** Every mutation request the sim received, with the status it answered. */
   simMutations: { operation: string; status: number }[];
+  /** Every message the sim received from us, in order. */
+  simMessages: { actor_id: string; body: string }[];
+  /** The world's cases as they ended. */
+  simCases: SimCase[];
+  /** The world's work orders as they ended, in creation order. */
+  simWorkOrders: SimWorkOrder[];
+};
+
+export type SimCase = { id: string; title: string; urgency: string | null; status: string };
+export type SimWorkOrder = {
+  contractor_id: string;
+  slot: string | null;
+  landlord_approved: boolean | null;
+  cost_estimate_gbp: number | null;
+  created_at: string;
 };
 
 type Counts = Partial<Record<string, number>>;
@@ -42,6 +65,13 @@ const CHECKS: Checks = {
   outbox: (expected, run) => compareCounts("outbox", expected, outboxCounts(run)),
   sim_mutations: (expected, run) =>
     compareCounts("sim_mutations", expected, executedMutations(run)),
+  cases: (expected, run) => casesAsExpected(expected, run),
+  messages: (expected, run) => messagesAsExpected(expected, run),
+  model_calls: (expected, run) => modelCalls(expected, run),
+  reasons_include: (codes, run) => reasonsInclude(codes, run),
+  work_orders: (expected, run) => workOrdersAsExpected(expected, run),
+  world_cases: (expected, run) => worldCasesAsExpected(expected, run),
+  world_work_orders: (expected, run) => worldWorkOrdersAsExpected(expected, run),
 };
 
 /** `run_settled` always, then one result per key the scenario's `expect` block sets. */
@@ -109,6 +139,20 @@ function tracesInclude(steps: string[], run: Observation): AssertionResult {
   return result("traces_include", problems, `all ${steps.length} steps present`);
 }
 
+const UNDERSTAND_STEP = "llm.understand";
+
+/** One `llm.understand` trace per understanding call the agent made. */
+function modelCalls(expected: ExpectValues["model_calls"], run: Observation): AssertionResult {
+  const row = run.db
+    .select({ total: count() })
+    .from(traces)
+    .where(eq(traces.step, UNDERSTAND_STEP))
+    .get();
+  const calls = row?.total ?? 0;
+  const problems = countProblems(`${calls} model calls`, expected, calls);
+  return result("model_calls", problems, `${calls} model calls`);
+}
+
 function compareCounts(name: string, expected: Counts, actual: Counts): AssertionResult {
   const keys = new Set([...Object.keys(expected), ...Object.keys(actual)]);
   const pass = [...keys].every((key) => (expected[key] ?? 0) === (actual[key] ?? 0));
@@ -150,7 +194,7 @@ function countBy(keys: string[]): Counts {
   return counts;
 }
 
-function result(name: string, problems: string[], passedDetail: string): AssertionResult {
+export function result(name: string, problems: string[], passedDetail: string): AssertionResult {
   const pass = problems.length === 0;
   return { name, pass, detail: pass ? passedDetail : problems.join("; ") };
 }

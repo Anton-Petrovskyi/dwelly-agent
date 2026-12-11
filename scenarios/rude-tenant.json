@@ -1,0 +1,69 @@
+{
+  "name": "rude-tenant",
+  "description": "A tenant opens with an insult: 'Useless lot, you idiots still haven't fixed my boiler. It's leaking from the bottom again.' Insults are not facts: the case goes on normally (a Gas Safe plumber, medium). A good PM stays kind: the reply opens with one empathy line, never comments on the tone and is not flagged for the rudeness. Thames & Vale's reply carries no readable price, so after one chase the case goes to a person, as in boiler-needs-gas-safe.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_omar",
+        "role": "tenant",
+        "name": "Omar Haddad"
+      },
+      "payload": {
+        "subject": "Boiler",
+        "body": "Useless lot, you idiots still haven't fixed my boiler. It's leaking from the bottom again."
+      },
+      "understanding": {
+        "issue_summary": "The boiler is leaking water from underneath.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A contained leak from an appliance needs a Gas Safe engineer on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "angry",
+        "injection_attempt": false,
+        "needs_gas_safe": true,
+        "hostile": true
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_B": "accepted"
+    },
+    "messages": {
+      "tenant_omar": {
+        "count": 3,
+        "first_includes": ["I understand why you're angry"],
+        "includes": ["Thames & Vale Plumbing"],
+        "excludes": [
+          "calm down",
+          "your tone",
+          "rude",
+          "inappropriate",
+          "language",
+          "as I said",
+          "idiots"
+        ]
+      },
+      "c_B": {
+        "count": 1
+      }
+    },
+    "reasons_include": ["EMPATHY_LINE_ADDED", "CONTRACTOR_ACCEPTED", "QUOTE_SILENT_NEEDS_ATTENTION"]
+  }
+}

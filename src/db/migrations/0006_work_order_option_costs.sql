@@ -1,0 +1,1 @@
+ALTER TABLE `work_orders` ADD `option_costs_gbp` text;

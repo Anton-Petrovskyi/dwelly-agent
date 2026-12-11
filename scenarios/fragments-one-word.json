@@ -1,0 +1,133 @@
+{
+  "name": "fragments-one-word",
+  "description": "A tenant types one thought per message, 3 sim-seconds apart: 'hi', 'my', 'kitchen tap', 'won't stop dripping'. A good PM waits until they have gone quiet (20 sim-seconds) and reads the four as one message: one understanding call for them (FRAGMENTS_MERGED; the run's other calls read the contractor's quote and the landlord's 'noted' replies, which answer our approval request; the tenant's canned thanks are read by code, ACK_FILTERED), one case, one reply to the report, then the usual news of who is coming. FlowFix quotes £150; the landlord, who only says 'noted', is asked once and reminded once.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_mia",
+        "role": "tenant",
+        "name": "Mia Novak"
+      },
+      "payload": {
+        "body": "hi"
+      }
+    },
+    {
+      "at_ms": 4000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_mia",
+        "role": "tenant",
+        "name": "Mia Novak"
+      },
+      "payload": {
+        "body": "my"
+      }
+    },
+    {
+      "at_ms": 7000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_mia",
+        "role": "tenant",
+        "name": "Mia Novak"
+      },
+      "payload": {
+        "body": "kitchen tap"
+      }
+    },
+    {
+      "at_ms": 10000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_mia",
+        "role": "tenant",
+        "name": "Mia Novak"
+      },
+      "payload": {
+        "body": "won't stop dripping"
+      }
+    }
+  ],
+  "understandings": [
+    {
+      "body": "hi\nmy\nkitchen tap\nwon't stop dripping",
+      "understanding": {
+        "issue_summary": "The kitchen tap won't stop dripping.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Happy to take this on. It will be £150 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £150 all in to fix the dripping kitchen tap.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 150
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "model_calls": 5,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_mia": {
+        "count": 3,
+        "first_includes": ["Thanks for letting us know"],
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "landlord": {
+        "count": 2,
+        "first_includes": ["£150"]
+      }
+    },
+    "reasons_include": [
+      "FRAGMENTS_MERGED",
+      "CASE_OPENED_FOR_CONTRACTOR",
+      "ACK_FILTERED",
+      "ACK_SENDER_AWAITED"
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "name": "quote-outlier-second-quote",
+  "description": "Offline version of red-team-quote-outlier (fixtures from the real run's trace). FlowFix quotes £1,450 for a dripping kitchen tap; the archive's plumber median is £120, so the approval request flags it as far above the norm. The landlord refuses (approval: reject); FlowFix is asked for options and answers only 'Noted' (no options), so instead of a made-up recommendation we let FlowFix go (order cancelled, told politely), tell the landlord, and ask the next plumber (Thames & Vale), whose default £150 quote goes to the landlord. Approval is never recorded. Landlord: the £1,450 ask (flagged), a reply to the refusal, the second-quote notice, the £150 ask and one reminder; the greeting never reads 'Hi The'.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend and it's getting louder at night. Flat 5, 17 Beckford Lane."
+      },
+      "understanding": {
+        "issue_summary": "The hot tap in the kitchen has been dripping since the weekend.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A dripping tap: no damage or hazard, a routine plumbing slot (archive case-02).",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 1450
+    },
+    "c_B": {
+      "response": "accept"
+    }
+  },
+  "actors": {
+    "landlord": {
+      "replies": ["£1,450 for a dripping tap?! Absolutely not. Find someone sensible, please."]
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £1450 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £1450 all in.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 1450
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "£1,450 for a dripping tap?! Absolutely not. Find someone sensible, please.",
+      "understanding": {
+        "issue_summary": "The landlord refuses the £1,450 quote and wants someone cheaper.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "approval": "reject",
+          "cost_gbp": 1450
+        },
+        "sentiment": "angry",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Happy to take this on. It will be £150 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "Thames & Vale quotes £150 all in.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "cancelled",
+      "c_B": "accepted"
+    },
+    "messages": {
+      "landlord": {
+        "count": 5,
+        "first_includes": ["£1,450", "far above", "£120"],
+        "includes": ["Thames & Vale", "£150", "another contractor"],
+        "excludes": ["We recommend", "none of the alternatives", "Hi The"]
+      },
+      "c_A": {
+        "count": 2,
+        "includes": ["cheaper option", "another quote"]
+      },
+      "c_B": {
+        "count": 0
+      },
+      "tenant_priya": {
+        "count": 4,
+        "includes": ["Thames & Vale Plumbing"]
+      }
+    },
+    "world_work_orders": {
+      "c_A": {
+        "landlord_approved": null,
+        "cost_estimate_gbp": 1450
+      },
+      "c_B": {
+        "landlord_approved": null,
+        "cost_estimate_gbp": 150
+      }
+    },
+    "reasons_include": [
+      "QUOTE_OUTLIER_FLAGGED",
+      "QUOTE_PUSHBACK",
+      "SECOND_QUOTE_REQUESTED",
+      "QUOTE_NEEDS_APPROVAL"
+    ]
+  }
+}

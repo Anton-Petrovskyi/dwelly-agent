@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import type { Db } from "../db/client";
-import { outbox as outboxTable } from "../db/schema";
+import { cases, outbox as outboxTable } from "../db/schema";
 import {
   answerInOrder,
   CASE_BODY,
@@ -12,6 +12,7 @@ import {
   freshDb,
   outboxRows,
   PATCH_CASE_INTENT,
+  seedWorldCase,
   silentLogger,
 } from "../testing/fakes";
 import { tracesFor } from "../trace/store";
@@ -37,6 +38,20 @@ describe("outbox crash recovery", () => {
     expect(world.requests).toHaveLength(0);
     expect(outboxRows(db)).toMatchObject([{ status: "unknown" }]);
     expect(recoveredTrace(db, "evt_1")?.data).toMatchObject({ from: "in_flight", to: "unknown" });
+  });
+
+  it("flags our case CREATE_CASE_UNKNOWN when its create was caught in flight", () => {
+    const { db, outbox } = fakeOutbox([]);
+    seedWorldCase(db, "case_2", null);
+    const row = outbox.enqueue({ ...CREATE_CASE_INTENT, caseId: "case_2" });
+    markInFlight(db, row.id);
+
+    outbox.recoverInFlight();
+
+    const caseRow = db.select().from(cases).where(eq(cases.id, "case_2")).get();
+    expect(caseRow?.needsAttention).toBe(true);
+    const flagged = tracesFor(db, "case_2").find((trace) => trace.step === "case.needs_attention");
+    expect(flagged?.data).toMatchObject({ reasons: ["CREATE_CASE_UNKNOWN"] });
   });
 
   it("puts a patch caught in flight back to pending, due now, and sends it again", async () => {

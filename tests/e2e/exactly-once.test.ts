@@ -10,7 +10,7 @@ import type { Clock } from "../../src/scenario/clock";
 import { observe, runAgent, runScenario } from "../../src/scenario/harness";
 import { freshDb } from "../../src/testing/fakes";
 import { tracesFor } from "../../src/trace/store";
-import { processedCount, startScenario } from "./setup";
+import { processedCount, SCENARIO_TIMEOUT_MS, startScenario } from "./setup";
 
 /**
  * A clock that dies on its next reading once `crash()` is called, like a killed process.
@@ -27,7 +27,9 @@ function crashableClock(clock: Clock) {
   return { clock: { ...clock, now }, crash: () => (dying = true) };
 }
 
-describe("end to end: every event is processed exactly once (smoke-feed)", () => {
+describe("end to end: every event is processed exactly once (smoke-feed)", {
+  timeout: SCENARIO_TIMEOUT_MS,
+}, () => {
   it("processes each event once when the agent is stopped halfway and restarted on the same db", async () => {
     const { sim, agent } = await startScenario("smoke-feed");
     const total = sim.scenario.timeline.length;
@@ -44,7 +46,8 @@ describe("end to end: every event is processed exactly once (smoke-feed)", () =>
     const check = eventsProcessedExactlyOnce(observation);
     expect(check.pass, check.detail).toBe(true);
     const cursors = observation.simEvents.map((event) => event.cursor);
-    expect(cursors).toHaveLength(total);
+    // The world's reactions to what the agent did (the landlord's note, replies) come on top.
+    expect(cursors.length).toBeGreaterThanOrEqual(total);
     expect(hasGap(cursors)).toBe(true);
     expect(readCursor(db)).toBe(cursors.at(-1));
   });
@@ -70,7 +73,7 @@ describe("end to end: every event is processed exactly once (smoke-feed)", () =>
     const check = eventsProcessedExactlyOnce(observe(sim, db, run));
     expect(check.pass, check.detail).toBe(true);
     const row = db.select().from(events).where(eq(events.id, leftBehind.id)).get();
-    expect(row?.outcome).toBe("unrecognised"); // the restart ran without the crashing handler
+    expect(row?.outcome).toBe("handled"); // the restart ran the agent's handler, not the crashing one
   });
 
   it("records an unknown event type as unrecognised, traces it, and keeps processing", async () => {

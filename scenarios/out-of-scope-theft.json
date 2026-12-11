@@ -1,0 +1,61 @@
+{
+  "name": "out-of-scope-theft",
+  "description": "A tenant's bike was stolen from the communal hallway; the building's door works. Not a property fault: a crime. The reply gives the crime guidance (police on 101, 999 if it is happening now) and no noise advice; no world case, no contractor.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_nadia",
+        "role": "tenant",
+        "name": "Nadia Haddad"
+      },
+      "payload": {
+        "subject": "Bike stolen",
+        "body": "Someone stole my bike from the communal hallway downstairs last night. It was locked to the railing. The front door to the building was shut and works fine. What should I do?"
+      },
+      "understanding": {
+        "issue_summary": "The tenant's bike was stolen from the communal hallway overnight.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "A crime, not a property fault; the building is secure.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "out_of_scope_topic": "crime"
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 2
+    },
+    "outbox": {
+      "succeeded": 1
+    },
+    "sim_mutations": {
+      "send_message": 1
+    },
+    "cases": {
+      "case-1": {
+        "stage": "out_of_scope",
+        "in_world": false
+      }
+    },
+    "messages": {
+      "tenant_nadia": {
+        "count": 1,
+        "includes": ["police on 101", "999"],
+        "excludes": ["noise", "environmental health"]
+      }
+    },
+    "reasons_include": ["OUT_OF_SCOPE_NOT_PROPERTY_FAULT"]
+  }
+}

@@ -63,7 +63,8 @@ describe("outbox order (head of line)", () => {
     const newer: OutboxIntent = {
       kind: "patch_case",
       idempotencyKey: "evt_3:patch_case",
-      request: { caseId: "world-case-1", body: { status: "resolved" } },
+      request: { body: { status: "resolved" } },
+      caseId: "case_1",
     };
     const setup = fakeOutbox([serverError(), Response.json(CASE_BODY), Response.json(CASE_BODY)]);
     setup.outbox.enqueue(PATCH_CASE_INTENT);

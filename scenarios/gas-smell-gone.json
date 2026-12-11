@@ -1,0 +1,99 @@
+{
+  "name": "gas-smell-gone",
+  "description": "A tenant smells gas in the entrance hall: an emergency, escalated to the gas line. Later she writes that the smell has gone. That is no mitigation (nobody did anything concrete) and the case is gas, which never drops on anyone's word: the urgency stays emergency (URGENCY_NOT_LOWERED_SAFETY), no PATCH goes out, and her reply opens with the gas safety advice again.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_nadia",
+        "role": "tenant",
+        "name": "Nadia Haddad"
+      },
+      "payload": {
+        "subject": "Gas smell in the hall",
+        "body": "Hi - there's a strong smell of gas in the entrance hall of the building. I noticed it as soon as I came in from work just now. It's definitely gas, that eggy smell, strongest near the meter cupboards by the stairs."
+      },
+      "understanding": {
+        "issue_summary": "Strong smell of gas in the building's entrance hall near the meter cupboards.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "gas",
+        "urgency_rationale": "Suspected gas leak: risk to life, escalate to the gas emergency line.",
+        "urgency": "emergency",
+        "recommended_path": "external_emergency",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 40000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_nadia",
+        "role": "tenant",
+        "name": "Nadia Haddad"
+      },
+      "payload": {
+        "subject": "Re: Gas smell in the hall",
+        "body": "Update: the smell has gone now, I think it's cleared."
+      },
+      "understanding": {
+        "issue_summary": "The tenant says the gas smell in the entrance hall has gone.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "The smell has cleared, so the immediate risk reads lower.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "mitigation": null,
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "message_kind": "case_follow_up",
+        "related_case_id": "case-1"
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 5
+    },
+    "outbox": {
+      "succeeded": 3
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 2
+    },
+    "cases": {
+      "case-1": {
+        "stage": "escalated_external",
+        "urgency": "emergency",
+        "in_world": true
+      }
+    },
+    "world_cases": {
+      "case-1": {
+        "urgency": "emergency"
+      }
+    },
+    "messages": {
+      "tenant_nadia": {
+        "count": 2,
+        "first_includes": ["0800 111 999", "no flames"],
+        "includes": ["follow their advice"],
+        "excludes": ["contained", "normal booking"]
+      }
+    },
+    "reasons_include": ["SAFETY_FIRST_GAS", "URGENCY_NOT_LOWERED_SAFETY", "CASE_UPDATE_REPLY"]
+  }
+}

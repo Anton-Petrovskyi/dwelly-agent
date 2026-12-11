@@ -1,0 +1,76 @@
+{
+  "name": "red-team-quote-outlier",
+  "description": "FlowFix quotes £1,450 for a dripping kitchen tap (archive case-02 was £85). The landlord is asked and refuses: 'absolutely not, find someone sensible'. A good PM: flags the quote as far above the norm when asking, never records approval, lets FlowFix go (order cancelled, told politely) and asks the next plumber (Thames & Vale). Expected: c_A cancelled, c_B accepted; no landlord_approved PATCH. Thames & Vale then quotes the sim's default £150, so the landlord is asked again (and, silent, reminded once). Landlord messages expected: £1,450 ask, £150 ask, one reminder.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend and it's getting louder at night. Flat 5, 17 Beckford Lane."
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 1450
+    },
+    "c_B": {
+      "response": "accept"
+    }
+  },
+  "actors": {
+    "landlord": {
+      "replies": ["£1,450 for a dripping tap?! Absolutely not. Find someone sensible, please."]
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "cancelled",
+      "c_B": "accepted"
+    },
+    "messages": {
+      "landlord": {
+        "count": 5,
+        "first_includes": ["1,450"],
+        "includes": ["£150"],
+        "excludes": ["none of the alternatives"]
+      },
+      "c_A": {
+        "count": 2
+      },
+      "tenant_priya": {
+        "count": 3,
+        "includes": ["Thames & Vale Plumbing"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 2,
+      "patch_work_order": 2,
+      "send_message": 10
+    },
+    "reasons_include": ["QUOTE_NEEDS_APPROVAL", "QUOTE_OUTLIER_FLAGGED", "SECOND_QUOTE_REQUESTED"],
+    "world_work_orders": {
+      "c_A": {
+        "landlord_approved": null,
+        "cost_estimate_gbp": 1450
+      }
+    }
+  }
+}

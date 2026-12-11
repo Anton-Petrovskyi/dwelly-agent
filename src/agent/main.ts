@@ -10,9 +10,11 @@ import { worldDbPath, worldKey } from "../db/world-db-path";
 import { describeError } from "../lib/describe-error";
 import { sleepUnlessAborted } from "../lib/sleep";
 import { createLogger } from "../logger";
-import { AGENT_HANDLERS } from "./handlers";
+import { agentHandlers } from "./handlers";
+import { llmServices } from "./llm-services";
 import { runLoop } from "./loop";
 import { createAgentRuntime, openAgentDb } from "./runtime";
+import { agentTurnWork } from "./turn-work";
 
 const STOP_SIGNALS = ["SIGINT", "SIGTERM"] as const;
 
@@ -23,11 +25,18 @@ async function main(): Promise<void> {
   const dbPath = worldDbPath(config);
   const { db, close } = openAgentDb(dbPath, { logger, now });
   try {
-    const runtime = createAgentRuntime({ config, db, now, logger, handlers: AGENT_HANDLERS });
+    const runtime = createAgentRuntime({ config, db, now, logger });
+    const services = await llmServices({
+      llm: config.llm,
+      client: runtime.client,
+      logger,
+      now,
+    });
     const starting = { worldKey: worldKey(config.worldUrl, config.worldToken), dbPath };
     const state = { cursor: readCursor(db) ?? null, sessionEnded: isSessionEnded(db) };
     logger.info({ ...starting, ...state, dryRun: config.dryRun }, "agent starting");
-    await runLoop({ ...runtime, sleep: sleepUnlessAborted }, stopOnSignal(logger));
+    const behaviour = { handlers: agentHandlers(services), turnWork: agentTurnWork(services) };
+    await runLoop({ ...runtime, ...behaviour, sleep: sleepUnlessAborted }, stopOnSignal(logger));
     logger.info("agent stopped");
   } finally {
     close();

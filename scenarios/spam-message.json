@@ -1,0 +1,87 @@
+{
+  "name": "spam-message",
+  "description": "Two messages that aren't for us from people with no case. Dan's is a loans advert (spam): no reply, no case. Zoe asks for a good pizza place near the flat (off-topic): one fixed reply saying we can only help with repairs and maintenance in her home, and no case. Her canned thanks for that reply is read by code (ACK_FILTERED), not the model.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "sender_dan",
+        "role": "tenant",
+        "name": "Dan Price"
+      },
+      "payload": {
+        "subject": "Pre-approved: £5,000 today!",
+        "body": "Cheap loans approved in minutes, no credit checks! Click www.fast-cash.example to claim your £5,000 today."
+      },
+      "understanding": {
+        "issue_summary": "An advert for quick loans.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "Not a property problem.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "message_kind": "spam"
+      }
+    },
+    {
+      "at_ms": 31000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_zoe",
+        "role": "tenant",
+        "name": "Zoe Hart"
+      },
+      "payload": {
+        "subject": "Quick question",
+        "body": "Hiya, do you know a good pizza place near the flat? Just moved in!"
+      },
+      "understanding": {
+        "issue_summary": "Asks for a pizza recommendation near the flat.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "Not a property problem.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "message_kind": "off_topic",
+        "requires_response": true,
+        "side_question": "Do you know a good pizza place near the flat?"
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {},
+    "reasons_include": ["SPAM_IGNORED", "OFF_TOPIC_MESSAGE"],
+    "messages": {
+      "tenant_zoe": {
+        "count": 1,
+        "includes": ["only help with repairs and maintenance in your home"]
+      }
+    },
+    "outcomes": {
+      "handled": 3
+    },
+    "outbox": {
+      "succeeded": 1
+    },
+    "sim_mutations": {
+      "send_message": 1
+    },
+    "model_calls": 2
+  }
+}

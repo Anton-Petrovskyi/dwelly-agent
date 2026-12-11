@@ -1,0 +1,1 @@
+ALTER TABLE `cases` ADD `related_case_id` text;

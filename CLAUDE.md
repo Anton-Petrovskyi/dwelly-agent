@@ -23,7 +23,7 @@ The full design, API facts and archive findings are in `docs/HANDOFF.md`. It is 
 - `bun run trace [eventId|caseId] [--json] [--db <path>]`: the step-by-step timeline of why the agent acted. With no id: the last 50 steps. `--db` reads another database, such as the one a scenario run prints.
 - `bun run api:generate` after `docs/api/openapi.json` changes. `bun run db:generate` after `src/db/schema.ts` changes (the db migrates itself on open).
 - Bun is only the package manager and script runner. Code runs on Node 22 via tsx, so no Bun APIs (`Bun.*`, `bun:*`) and never `bun --bun`.
-- State lives in `DATA_DIR/world-<hash>.db`, one file per world URL + token, so a reset world starts clean. `trace` and `db:reset` act on the file your env points at.
+- State lives in `DATA_DIR/world-<hash>.db`, one file per world URL + token, so a reset world starts clean (a `DRY_RUN=true` run uses its own `world-<hash>-dry.db`). `trace` and `db:reset` act on the file your env points at.
 - The local sim restarts from cursor 0 with the same default URL and token, so after restarting `bun run sim` run `bun run db:reset` before `bun run agent`. A real world reset arrives with a new token and gets a new db automatically. If the world ever reports a cursor lower than ours, the agent stops with that instruction.
 
 ## Invariants

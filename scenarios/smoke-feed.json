@@ -1,67 +1,185 @@
 {
   "name": "smoke-feed",
-  "description": "A quiet feed over ~11 sim-seconds: a tenant reports a dripping tap and follows up, the landlord writes, a system notice arrives, one event has a type the agent has never seen, and the tenant writes again after it.",
+  "description": "A quiet feed over ~11 sim-seconds: a tenant reports a dripping tap (a case opens and she gets a reply) and follows up, the landlord sets a spend cap (stored for later quotes), a system notice arrives, one event has a type the agent has never seen, and the tenant chases for news (she gets an update). The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
   "timeline": [
     {
       "at_ms": 1000,
       "type": "message.received",
       "channel": "email",
-      "actor": { "id": "tenant_priya", "role": "tenant", "name": "Priya Shah" },
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
       "payload": {
         "subject": "Dripping kitchen tap",
         "body": "Hi, the hot tap in my kitchen has been dripping since the weekend. It's not urgent but it's getting louder at night. Flat 5, 17 Beckford Lane."
+      },
+      "understanding": {
+        "issue_summary": "The hot kitchen tap has been dripping since the weekend and is getting louder.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Minor plumbing fault, no water damage risk, routine appointment appropriate.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
       }
     },
     {
-      "at_ms": 3500,
+      "at_ms": 61000,
       "type": "message.received",
       "channel": "email",
-      "actor": { "id": "tenant_priya", "role": "tenant", "name": "Priya Shah" },
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
       "payload": {
         "subject": "Re: Dripping kitchen tap",
         "body": "Forgot to say: I'm home on weekday mornings if someone needs to come round."
       }
     },
     {
-      "at_ms": 5000,
+      "at_ms": 62500,
       "type": "message.received",
       "channel": "email",
-      "actor": { "id": "landlord_hughes", "role": "landlord", "name": "Mr Hughes" },
+      "actor": {
+        "id": "landlord_hughes",
+        "role": "landlord",
+        "name": "Mr Hughes"
+      },
       "payload": {
         "subject": "Away next week",
         "body": "I'm travelling next week. Anything routine under £150 you can go ahead with without asking me."
+      },
+      "understanding": {
+        "issue_summary": "The landlord is away next week and allows routine work under £150 without asking.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "No fault reported; a standing spend cap.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {
+          "approval": "cap",
+          "cap_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
       }
     },
     {
-      "at_ms": 7000,
+      "at_ms": 64500,
       "type": "system.notice",
       "channel": "system",
       "actor": null,
-      "payload": { "body": "The contractor directory was refreshed." }
+      "payload": {
+        "body": "The contractor directory was refreshed."
+      }
     },
     {
-      "at_ms": 9500,
+      "at_ms": 67000,
       "type": "tenant.moved_out",
       "channel": "system",
-      "actor": { "id": "tenant_oliver", "role": "tenant", "name": "Oliver Grant" },
-      "payload": { "property_id": "prop_11", "moved_out_on": "2026-12-01" }
+      "actor": {
+        "id": "tenant_oliver",
+        "role": "tenant",
+        "name": "Oliver Grant"
+      },
+      "payload": {
+        "property_id": "prop_11",
+        "moved_out_on": "2026-12-01"
+      }
     },
     {
-      "at_ms": 11000,
+      "at_ms": 121000,
       "type": "message.received",
       "channel": "email",
-      "actor": { "id": "tenant_priya", "role": "tenant", "name": "Priya Shah" },
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
       "payload": {
         "subject": "Re: Dripping kitchen tap",
         "body": "Any news on the tap? It kept me up again last night."
+      },
+      "understanding": {
+        "issue_summary": "The tenant asks for news on the dripping tap.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A chase about an open report; no new facts.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": "case-1"
       }
     }
   ],
   "expect": {
     "events_processed_exactly_once": true,
-    "outcomes": { "unrecognised": 6 },
-    "traces_include": ["event.received", "event.discovered", "event.processed"],
-    "outbox": {},
-    "sim_mutations": {}
+    "outcomes": {
+      "handled": 12,
+      "unrecognised": 2
+    },
+    "traces_include": [
+      "event.received",
+      "event.discovered",
+      "llm.understand",
+      "llm.draft",
+      "route.decided",
+      "policy.decided",
+      "event.processed"
+    ],
+    "outbox": {
+      "succeeded": 7
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 5,
+      "create_work_order": 1
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_priya": {
+        "count": 4,
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "c_A": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "CASE_OPENED_FOR_CONTRACTOR",
+      "LANDLORD_CAP_STORED",
+      "CASE_UPDATE_REPLY",
+      "NO_REPLY_ACKNOWLEDGEMENT",
+      "CONTRACTOR_CHOSEN",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_A": "accepted"
+    }
   }
 }

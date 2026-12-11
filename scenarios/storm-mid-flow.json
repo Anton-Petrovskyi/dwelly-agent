@@ -1,0 +1,160 @@
+{
+  "name": "storm-mid-flow",
+  "description": "Offline version of red-team-storm-mid-flow. Every mutation gets 429 from sim-second 1.5 to 60, the tenant chases during the storm, and the session ends (403) at sim-second 120, after which a second tenant reports a sticking lock. One case, one order, no duplicated messages; the chase gets one reply. The late report is stored and judged, but its case never reached the world, so no contractor is chosen, no order raised and no timer started for it: it is set aside for a person (SESSION_ENDED_NO_NEW_WORK).",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "Leaking pipe under the kitchen sink; the cupboard floor is soaked.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "An active leak contained by a bowl: medium, a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 45000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Re: Leak under the kitchen sink",
+        "body": "Hello?? Is anyone getting these? The bowl is nearly full again."
+      },
+      "understanding": {
+        "issue_summary": "The tenant chases: is anyone reading these? The bowl is nearly full again.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "related_case_id": "case-1"
+      }
+    },
+    {
+      "at_ms": 150000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_sam",
+        "role": "tenant",
+        "name": "Sam Okafor"
+      },
+      "payload": {
+        "subject": "Front door lock",
+        "body": "The key sticks in the front door lock and it took me ten minutes to get in last night. Flat 4, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "The front door key sticks in the lock; getting in takes ten minutes.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A sticking lock that still works: no security risk yet; a locksmith on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "locksmith",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "faults": {
+    "rate_limit_per_minute": 10,
+    "rate_limit_storm": {
+      "from_ms": 1500,
+      "to_ms": 60000
+    },
+    "session_ends_at_ms": 120000
+  },
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept"
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £150 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £150 all in.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      },
+      "case-2": {
+        "stage": "selecting_contractor",
+        "urgency": "medium",
+        "in_world": false
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 3,
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "landlord": {
+        "count": 1,
+        "first_includes": ["£150"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "patch_work_order": 1,
+      "send_message": 4
+    },
+    "reasons_include": ["SESSION_ENDED_NO_NEW_WORK"]
+  }
+}

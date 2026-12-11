@@ -9,9 +9,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import pino from "pino";
 import { onTestFinished } from "vitest";
+import type { Directory } from "../agent/directory";
 import { loadConfig } from "../config/env";
+import type { Contractor } from "../core/contractor-choice";
 import { type Db, openDb } from "../db/client";
-import { outbox as outboxTable } from "../db/schema";
+import { cases, outbox as outboxTable } from "../db/schema";
 import { createWorldClient } from "../world/client";
 import { createLimiter } from "../world/limiter";
 import { createOutbox } from "../world/outbox";
@@ -75,6 +77,14 @@ export function fakeClock(startMs = Date.parse("2026-12-10T09:00:00.000Z")) {
 
 export const silentLogger = pino({ level: "silent" });
 
+/** No fragment hold: each message is handled as it comes (tests that are not about merging). */
+export const NO_HOLD = { quietSimMs: 0, maxHoldSimMs: 0 };
+
+/** A contractor directory that never changes: what most tests need. */
+export function fixedDirectory(contractors: readonly Contractor[] = []): Directory {
+  return { list: () => contractors, refresh: async () => {} };
+}
+
 export function testConfig(overrides: Record<string, string> = {}) {
   return loadConfig({ WORLD_URL: TEST_WORLD_URL, WORLD_TOKEN: TEST_TOKEN, ...overrides });
 }
@@ -111,12 +121,27 @@ export function answerInOrder(replies: Reply[]): Answer {
   };
 }
 
-type FakeOutboxOptions = { dryRun?: boolean; perMinute?: number };
+/**
+ * `emptyDb`: leave out the seeded case, for tests that open cases themselves. `simNow`: the
+ * sending turn's sim time; without it sends are traced at the newest stored event's.
+ */
+type FakeOutboxOptions = {
+  dryRun?: boolean;
+  perMinute?: number;
+  emptyDb?: boolean;
+  simNow?: () => number;
+};
 
-/** An outbox on a fresh in-memory db whose world answers with `replies` in order (or `answer`). */
+/**
+ * An outbox on a fresh in-memory db whose world answers with `replies` in order (or `answer`).
+ * Unless `emptyDb`, the db holds our case "case_1", already in the world as "world-case-1".
+ */
 export function fakeOutbox(replies: Reply[] | Answer, options: FakeOutboxOptions = {}) {
   const db = freshDb();
   const clock = fakeClock();
+  if (options.emptyDb !== true) {
+    seedWorldCase(db, "case_1", "world-case-1");
+  }
   const world = fakeWorld(Array.isArray(replies) ? answerInOrder(replies) : replies);
   const limiter = createLimiter({ perMinute: options.perMinute ?? 100, now: clock.now });
   const outbox = createOutbox({
@@ -125,6 +150,7 @@ export function fakeOutbox(replies: Reply[] | Answer, options: FakeOutboxOptions
     limiter,
     dryRun: options.dryRun ?? false,
     now: clock.now,
+    simNow: options.simNow,
     logger: silentLogger,
   });
   return { db, clock, world, outbox };
@@ -137,10 +163,12 @@ export const CREATE_CASE_INTENT: OutboxIntent = {
   causedByEventId: "evt_1",
 };
 
+/** Patches our case SEEDED_CASE_ID, which the world knows as "world-case-1". */
 export const PATCH_CASE_INTENT: OutboxIntent = {
   kind: "patch_case",
   idempotencyKey: "evt_2:patch_case",
-  request: { caseId: "world-case-1", body: { status: "in_progress" } },
+  request: { body: { status: "in_progress" } },
+  caseId: "case_1",
   causedByEventId: "evt_2",
 };
 
@@ -155,6 +183,23 @@ export const CASE_BODY = {
   created_at: "2026-12-10T09:00:00.000Z",
   updated_at: "2026-12-10T09:00:00.000Z",
 };
+
+/** One of our cases, open and already known to the world as `worldCaseId`. */
+export function seedWorldCase(db: Db, caseId: string, worldCaseId: string | null): void {
+  const at = new Date(0).toISOString();
+  db.insert(cases)
+    .values({
+      id: caseId,
+      worldCaseId,
+      title: "Leak under sink",
+      urgency: "medium",
+      status: "open",
+      stage: "selecting_contractor",
+      createdAt: at,
+      updatedAt: at,
+    })
+    .run();
+}
 
 /** Every outbox row, oldest first. */
 export function outboxRows(db: Db) {

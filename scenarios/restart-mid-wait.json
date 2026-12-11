@@ -1,0 +1,85 @@
+{
+  "name": "restart-mid-wait",
+  "description": "A burst pipe (emergency) and FlowFix stays silent. The end-to-end test stops the agent while the 15-sim-minute chase timer is pending and starts it again: the timer lives in the database, so it still fires exactly once, then the hand-over to the next plumber follows. Run on its own, it is the same story without the restart. The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
+  "speed": 1000,
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_sean",
+        "role": "tenant",
+        "name": "Sean Byrne"
+      },
+      "payload": {
+        "subject": "Burst pipe!",
+        "body": "A pipe has burst in the airing cupboard and water is pouring across the hall floor. I've turned the stopcock but it's still running."
+      },
+      "understanding": {
+        "issue_summary": "A pipe has burst in the airing cupboard and water is pouring across the hall.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Fast-spreading water damage: emergency, a plumber within hours.",
+        "urgency": "emergency",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "distressed",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "silent"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 11
+    },
+    "outbox": {
+      "succeeded": 10
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 7,
+      "create_work_order": 2
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "emergency",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_sean": {
+        "count": 4
+      },
+      "c_A": {
+        "count": 2,
+        "first_includes": ["haven't heard back"],
+        "includes": ["reassigned"]
+      },
+      "c_B": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "CHASE_CONTRACTOR_SILENT",
+      "ABANDON_CONTRACTOR_SILENT",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_A": "abandoned",
+      "c_B": "accepted"
+    }
+  }
+}

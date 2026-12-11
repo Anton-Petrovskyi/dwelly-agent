@@ -116,6 +116,21 @@ describe("POST /actors/{id}/messages", () => {
     expect(reply?.payload.body).toEqual(expect.stringContaining(TENANT.name));
   });
 
+  it("sends nothing more once a silent actor's script runs out", async () => {
+    const sim = simApp({
+      timeline: [tenantMessage(0)],
+      actors: { [TENANT.id]: { replies: ["Only this."], silent_after_script: true } },
+    });
+    const { next_cursor } = await sim.events();
+
+    await sim.call("POST", `/actors/${TENANT.id}/messages`, { body: "First" });
+    await sim.call("POST", `/actors/${TENANT.id}/messages`, { body: "Second" });
+    sim.advance(REACTION_DELAY_MS * 10);
+
+    const replies = (await sim.events(next_cursor)).events;
+    expect(replies.map((event) => event.payload.body)).toEqual(["Only this."]);
+  });
+
   it("answers 404 for an unknown actor", async () => {
     const sim = simApp();
 

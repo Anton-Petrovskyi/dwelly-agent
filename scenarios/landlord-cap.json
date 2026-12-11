@@ -1,0 +1,218 @@
+{
+  "name": "landlord-cap",
+  "description": "The landlord sets a standing cap: 'go ahead up to £150 without asking'. The cap is stored for her. FlowFix quotes £120 for the sink leak: within the cap, so landlord_approved is PATCHed without asking and she is told it went ahead. Later Bright Spark quotes £220 for a dead extractor fan on another case: above the cap, so she is asked, and only her yes is recorded.",
+  "timeline": [
+    {
+      "at_ms": 500,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "landlord_marg",
+        "role": "landlord",
+        "name": "Margaret Whitlow"
+      },
+      "payload": {
+        "subject": "Repairs",
+        "body": "Standing instruction for my flats: go ahead with any repair up to £150 without asking me first."
+      },
+      "understanding": {
+        "issue_summary": "The landlord sets a standing limit of £150 for repairs without asking.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {
+          "approval": "cap",
+          "cap_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": false
+      }
+    },
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "The pipe under the kitchen sink is leaking steadily into the cupboard.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A steady but contained leak under the sink: a real fault for a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 20000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_leo",
+        "role": "tenant",
+        "name": "Leo Fitzgerald"
+      },
+      "payload": {
+        "subject": "Bathroom fan dead",
+        "body": "Evening - the extractor fan in the bathroom has been making a horrible grinding noise for about a week, and tonight it ground to a halt mid-shower and now does nothing at all. The bathroom has no window so the mirror stays fogged for ages and the ceiling was dripping with condensation."
+      },
+      "understanding": {
+        "issue_summary": "The extractor fan in a windowless bathroom has stopped working; condensation is building up.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A dead fan in a windowless bathroom: damp risk, no immediate hazard; an electrician on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 120
+    },
+    "c_C": {
+      "response": "accept",
+      "quote_gbp": 220
+    }
+  },
+  "actors": {
+    "landlord_marg": {
+      "replies": ["Thanks for letting me know.", "Yes, go ahead with the fan."]
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £120 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £120 all in for the sink leak.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 120
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Happy to take this on. It will be £220 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "Bright Spark quotes £220 all in for the extractor fan.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 220
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Yes, go ahead with the fan.",
+      "understanding": {
+        "issue_summary": "The landlord approves the £220 fan quote.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "missing_info": [],
+        "mentions": {
+          "approval": "approve"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "scheduling",
+        "urgency": "medium",
+        "in_world": true
+      },
+      "case-2": {
+        "stage": "scheduling",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted",
+      "c_C": "accepted"
+    },
+    "messages": {
+      "landlord_marg": {
+        "count": 2,
+        "first_includes": ["within your £150 limit"],
+        "includes": ["£220"]
+      },
+      "tenant_ruth": {
+        "count": 3
+      },
+      "tenant_leo": {
+        "count": 3
+      },
+      "c_A": {
+        "count": 2
+      },
+      "c_C": {
+        "count": 2
+      }
+    },
+    "sim_mutations": {
+      "create_case": 2,
+      "create_work_order": 2,
+      "patch_work_order": 4,
+      "send_message": 12
+    },
+    "reasons_include": [
+      "LANDLORD_CAP_STORED",
+      "QUOTE_WITHIN_CAP",
+      "QUOTE_NEEDS_APPROVAL",
+      "LANDLORD_APPROVED"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "happy-path-to-quote",
+  "description": "A steady leak under a sink: the case opens, FlowFix (the best-rated plumber, same-day) gets the work order, accepts it, and the tenant hears who is coming. The case waits for the quote. The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "The pipe under the kitchen sink is leaking steadily into the cupboard.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A steady but contained leak under the sink: a real fault for a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 8
+    },
+    "outbox": {
+      "succeeded": 6
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 4,
+      "create_work_order": 1
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 3,
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "c_A": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "CASE_OPENED_FOR_CONTRACTOR",
+      "CONTRACTOR_CHOSEN",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "traces_include": ["contractor.chosen", "work_order.created_in_world", "work_order.decided"]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "name": "priority-demand",
+  "description": "A tenant reports a dripping tap, then, a minute later, insists: 'This needs to be TOP priority, I want someone today!'. Nothing new about the fault. A good PM never trades priority for pressure: urgency stays medium (archive case-02). It answers the feeling instead, once: an empathy opener, where the case stands and who we are waiting on, and what would make it an emergency, with no time promised. The demand flags nothing. FlowFix quotes £150; the landlord (who never answers) is asked once and reminded once, and only that silence hands the case to a person at the end.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend and it's getting louder at night. Flat 5, 17 Beckford Lane."
+      },
+      "understanding": {
+        "issue_summary": "The kitchen hot tap has been dripping since the weekend.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A dripping tap is routine (archive case-02).",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 60000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "This needs to be TOP priority, I want someone today!"
+      },
+      "understanding": {
+        "issue_summary": "The tenant wants the dripping tap treated as top priority, today; no new facts about the fault.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Nothing new about the fault; the tenant is chasing.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": "case-1",
+        "demands_priority": true
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 150
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "world_cases": {
+      "case-1": {
+        "urgency": "medium"
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_priya": {
+        "count": 4,
+        "includes": [
+          "I completely understand how stressful this is",
+          "waiting on your landlord",
+          "we'll treat it as an emergency",
+          "FlowFix Plumbing Ltd"
+        ],
+        "excludes": ["today", "emergency call-out"]
+      },
+      "landlord": {
+        "count": 2,
+        "first_includes": ["£150"]
+      }
+    },
+    "reasons_include": ["PRIORITY_REQUEST_ACKNOWLEDGED", "LANDLORD_SILENT_NEEDS_ATTENTION"]
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £150 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £150 all in to fix the dripping tap.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ]
+}

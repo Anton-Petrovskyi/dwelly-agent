@@ -1,0 +1,198 @@
+{
+  "name": "landlord-holds",
+  "description": "The landlord approves FlowFix's £180 quote and the visit is booked for Thursday 9-11am, then the landlord says 'hold off for now'. The approval comes off the world order, FlowFix is told to hold (one message), the tenant hears the visit is on hold because one was arranged, the landlord gets an answer, and the case waits on the landlord again.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "Leaking pipe under the kitchen sink; the cupboard floor is soaked.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "An active leak contained by a bowl: medium, a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 180000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "landlord",
+        "role": "landlord",
+        "name": "Landlord"
+      },
+      "payload": {
+        "subject": "Re: sink leak",
+        "body": "Please hold off on this for now - I'd like to take a look at it myself before anyone comes out."
+      },
+      "understanding": {
+        "issue_summary": "The landlord asks us to hold the job for now; they want to look first.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {
+          "approval": "reject"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 180
+    }
+  },
+  "actors": {
+    "landlord": {
+      "replies": ["Approved, please go ahead."]
+    },
+    "c_A": {
+      "replies": ["We can come Thursday 9-11am."]
+    },
+    "tenant_ruth": {
+      "replies": ["Thanks!", "Great, thank you.", "Thursday 9-11am is fine, I'll be in."]
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £180 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £180 all in.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 180
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Approved, please go ahead.",
+      "understanding": {
+        "issue_summary": "The landlord approves the quote.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {
+          "approval": "approve"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": false
+      }
+    },
+    {
+      "body": "We can come Thursday 9-11am.",
+      "understanding": {
+        "issue_summary": "FlowFix proposes Thursday 9-11am.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Thursday 9-11am",
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Thursday 9-11am is fine, I'll be in.",
+      "understanding": {
+        "issue_summary": "The tenant confirms Thursday 9-11am.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Thursday 9-11am",
+          "slot_is_concrete": true,
+          "confirms_slot": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "c_A": {
+        "count": 2,
+        "includes": ["hold this job"],
+        "excludes": ["cancelled"]
+      },
+      "tenant_ruth": {
+        "count": 5,
+        "includes": ["Thursday 9-11am", "is on hold while the landlord"],
+        "excludes": ["closing this request"]
+      },
+      "landlord": {
+        "count": 3,
+        "includes": ["withdrawn the approval", "on hold until you tell us"]
+      }
+    },
+    "world_work_orders": {
+      "c_A": {
+        "landlord_approved": false,
+        "slot": "Thursday 9-11am"
+      }
+    },
+    "reasons_include": ["LANDLORD_APPROVED", "SLOT_AGREED", "LANDLORD_WITHDREW"]
+  }
+}

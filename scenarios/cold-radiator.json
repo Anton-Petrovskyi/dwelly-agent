@@ -1,0 +1,106 @@
+{
+  "name": "cold-radiator",
+  "description": "One radiator is cold at the top: self-fix guidance (bleed it) and no case. The tenant then says it didn't work, so the same problem is re-decided as a contractor job and a case is created. The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_josh",
+        "role": "tenant",
+        "name": "Josh Bennett"
+      },
+      "payload": {
+        "subject": "Cold radiator",
+        "body": "Evening - the radiator in the small bedroom stays cold when the heating is on. All the other radiators in the flat get properly hot. This one is warm-ish at the bottom but stone cold across the top."
+      },
+      "understanding": {
+        "issue_summary": "One bedroom radiator is cold across the top while the rest of the heating works.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Classic trapped air; the tenant can bleed it safely.",
+        "urgency": "low",
+        "recommended_path": "self_fix",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 61000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_josh",
+        "role": "tenant",
+        "name": "Josh Bennett"
+      },
+      "payload": {
+        "subject": "Re: Cold radiator",
+        "body": "I found the key and bled it - a hiss of air, then water - but it's still stone cold across the top an hour later."
+      },
+      "understanding": {
+        "issue_summary": "Bleeding the bedroom radiator did not fix it; it is still cold across the top.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Self-fix failed; a plumber should look at the radiator.",
+        "urgency": "low",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "related_case_id": "case-1"
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 10
+    },
+    "outbox": {
+      "succeeded": 7
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 5,
+      "create_work_order": 1
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "low",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_josh": {
+        "count": 4,
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "c_A": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "SELF_FIX_GUIDANCE",
+      "SELF_FIX_FAILED",
+      "CASE_OPENED_FOR_CONTRACTOR",
+      "ROUTE_OWN_CASE",
+      "CONTRACTOR_CHOSEN",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_A": "accepted"
+    }
+  }
+}

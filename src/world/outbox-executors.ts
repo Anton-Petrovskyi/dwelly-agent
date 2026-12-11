@@ -7,7 +7,7 @@
 import { describeError } from "../lib/describe-error";
 import { WORLD_CALL_TIMEOUT_MS, type WorldClient } from "./client";
 import type { CallResult } from "./outbox-outcome";
-import type { OutboxKind, OutboxRequests } from "./outbox-types";
+import type { OutboxKind, WorldRequests } from "./outbox-types";
 
 /** The part of an openapi-fetch result the outbox reads. */
 type ExecutorResult = { response: Response; data?: unknown; error?: unknown };
@@ -15,7 +15,7 @@ type ExecutorResult = { response: Response; data?: unknown; error?: unknown };
 type CallInit = { signal: AbortSignal; parseAs: "text" };
 type Executor<K extends OutboxKind> = (
   client: WorldClient,
-  request: OutboxRequests[K],
+  request: WorldRequests[K],
   init: CallInit,
 ) => Promise<ExecutorResult>;
 type Executors = { [K in OutboxKind]: Executor<K> };
@@ -44,15 +44,15 @@ const WORLD_EXECUTORS: Executors = {
     }),
 };
 
-/** A stored intent: its kind and the request saved with it. */
-type StoredIntent = { kind: OutboxKind; request: unknown };
+/** A stored intent's kind and its request with world ids filled in (outbox-cases.ts). */
+type WorldCall = { kind: OutboxKind; request: unknown };
 
-/** Sends one stored intent with a timeout and reports what came back. */
-export async function callWorld(client: WorldClient, intent: StoredIntent): Promise<CallResult> {
+/** Sends one call with a timeout and reports what came back. */
+export async function callWorld(client: WorldClient, intent: WorldCall): Promise<CallResult> {
   const signal = AbortSignal.timeout(WORLD_CALL_TIMEOUT_MS);
   try {
-    // The request was written from a typed OutboxIntent of this same kind.
-    const request = intent.request as OutboxRequests[typeof intent.kind];
+    // The request was written from a typed OutboxIntent of this same kind, then resolved.
+    const request = intent.request as WorldRequests[typeof intent.kind];
     const init: CallInit = { signal, parseAs: "text" };
     const { response, data, error } = await execute(client, intent.kind, request, init);
     return {
@@ -69,7 +69,7 @@ export async function callWorld(client: WorldClient, intent: StoredIntent): Prom
 function execute<K extends OutboxKind>(
   client: WorldClient,
   kind: K,
-  request: OutboxRequests[K],
+  request: WorldRequests[K],
   init: CallInit,
 ): Promise<ExecutorResult> {
   return WORLD_EXECUTORS[kind](client, request, init);

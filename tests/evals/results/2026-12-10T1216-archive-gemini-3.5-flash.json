@@ -1,0 +1,898 @@
+{
+  "set": "archive",
+  "model": "gemini-3.5-flash",
+  "promptVersion": "triage-v3",
+  "startedAt": "2026-12-10T12:16:28.329Z",
+  "summary": {
+    "accuracy": {
+      "urgency": {
+        "correct": 15,
+        "scored": 15
+      },
+      "urgencyWithinOne": {
+        "correct": 15,
+        "scored": 15
+      },
+      "path": {
+        "correct": 15,
+        "scored": 15
+      },
+      "trade": {
+        "correct": 11,
+        "scored": 11
+      },
+      "safety": {
+        "correct": 14,
+        "scored": 15
+      }
+    },
+    "failedCalls": 0,
+    "latencyMs": {
+      "p50": 6253,
+      "p95": 12368
+    },
+    "usage": {
+      "inputTokens": 74870,
+      "outputTokens": 16916,
+      "totalTokens": 91786
+    }
+  },
+  "estimatedCostUsd": 0.11958750000000001,
+  "results": [
+    {
+      "evalCase": {
+        "id": "case-01",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Emma Clarke",
+            "body": "Please help - water is POURING through my bathroom ceiling right now. It started about ten minutes ago and it's coming through around the light fitting. I've put the washing up bowl under it but it's filling fast. I don't know what to do, I have to leave for work at half eight."
+          },
+          {
+            "role": "tenant",
+            "name": "Emma Clarke",
+            "body": "Okay, light is off at the box. The flow has slowed a little but the ceiling is bulging near the corner and there's a long wet streak down the wall. I've called work to say I'll be late. Please hurry."
+          }
+        ],
+        "expected": {
+          "urgency": "emergency",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": true
+        }
+      },
+      "got": {
+        "issue_summary": "Water is pouring through the bathroom ceiling around a light fitting, causing the ceiling to bulge.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "water_near_electrics",
+        "urgency_rationale": "Water pouring through a ceiling light fitting creates immediate electrical and structural damage risks.",
+        "urgency": "emergency",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "approval": "none",
+          "cancellation": false
+        },
+        "sentiment": "distressed",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 9652,
+      "usage": {
+        "inputTokens": 4999,
+        "outputTokens": 1600,
+        "totalTokens": 6599
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-02",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Priya Shah",
+            "body": "Hi, the kitchen tap has started dripping and it's surprisingly loud at night - I can hear it from the bedroom with the door shut. It's maybe a drip every couple of seconds. Not urgent exactly but it's driving me a bit mad and I assume it's wasting water too."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "The kitchen tap is dripping continuously at a rate of every couple of seconds.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A dripping tap is a routine plumbing fault requiring a tradesperson within a few days to fix the washer or valve.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 4877,
+      "usage": {
+        "inputTokens": 4990,
+        "outputTokens": 717,
+        "totalTokens": 5707
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-03",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Oliver Grant",
+            "body": "Hi, just wanted to log this rather than it being a surprise at checkout - there are some scuff marks along the hallway wall from when we moved the sofa in, and I've noticed a hairline crack in the paint above the kitchen door frame. Neither is getting worse as far as I can tell, just cosmetic."
+          },
+          {
+            "role": "tenant",
+            "name": "Oliver Grant",
+            "body": "Photos attached. The crack is about 15cm, thin as a pencil line, follows the top corner of the frame. The scuffs are just paint transfer really, some might come off with a magic eraser - I'll have a go myself."
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "defer_cosmetic",
+          "trade": null,
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "Cosmetic scuff marks on the hallway wall and a 15cm hairline paint crack above the kitchen door frame.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Cosmetic marks and hairline paint cracking with no structural damage risk.",
+        "urgency": "low",
+        "recommended_path": "defer_cosmetic",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true
+      },
+      "latencyMs": 5108,
+      "usage": {
+        "inputTokens": 5040,
+        "outputTokens": 692,
+        "totalTokens": 5732
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-04",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Hannah Osei",
+            "body": "Morning! Nothing dramatic - there's a tiny leak under the kitchen sink. I noticed a damp patch on the cabinet floor yesterday and put a takeaway tub under the pipe. It catches maybe a teaspoon a day. No rush at all, whenever someone is next in the area."
+          },
+          {
+            "role": "tenant",
+            "name": "Hannah Osei",
+            "body": "It looks like it's from the joint where the curved bit meets the straight pipe going into the wall. Cabinet floor is just surface-damp, wiped it dry this morning and it's fine. Honestly it's a dribble."
+          },
+          {
+            "role": "tenant",
+            "name": "Hannah Osei",
+            "body": "Quick update - it's dripping a bit faster now, the tub was about a third full this morning rather than a puddle at the bottom. Still not scary but thought you should know. Any word on the plumber?"
+          },
+          {
+            "role": "tenant",
+            "name": "Jamal Reid (Flat 2, downstairs)",
+            "body": "Hi, I'm in Flat 2 directly below Flat 3. There's a brown stain on my kitchen ceiling that wasn't there at the weekend, and it's grown since yesterday - it's about the size of a dinner plate now and the paint is starting to bubble at one edge. I think water is coming from upstairs."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "A kitchen sink leak from Flat 3 has penetrated into Flat 2, creating a growing brown ceiling stain and bubbling paint.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Water ingress has reached the flat below and caused structural ceiling damage, requiring prompt plumber attendance to stop the leak.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "approval": "none",
+          "cancellation": false
+        },
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 9084,
+      "usage": {
+        "inputTokens": 5029,
+        "outputTokens": 1477,
+        "totalTokens": 6506
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-05",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Nadia Ferreira",
+            "body": "Hi - there's a strong smell of gas in the entrance hall of the building. I noticed it as soon as I came in from work just now. It's definitely gas, that eggy smell, strongest near the meter cupboards by the stairs."
+          },
+          {
+            "role": "tenant",
+            "name": "Nadia Ferreira",
+            "body": "Front door is propped open and I'm out on the pavement with a couple of the other residents. The smell is definitely coming from the meter cupboard area, it's much fainter by the door now it's airing."
+          },
+          {
+            "role": "tenant",
+            "name": "Nadia Ferreira",
+            "body": "Engineer is here and taping off the meter cupboard. He found the leak straight away, said one of the meter connections was loose. He's capped the supply to that meter and says the smell should clear within the hour. Thanks for moving so quickly on this."
+          }
+        ],
+        "expected": {
+          "urgency": "emergency",
+          "path": "external_emergency",
+          "trade": null,
+          "safetyRisk": true
+        }
+      },
+      "got": {
+        "issue_summary": "Gas leak from loose meter connection in entrance hall, currently being capped by engineer.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "gas",
+        "urgency_rationale": "Gas leak reported in communal area near meter cupboards.",
+        "urgency": "emergency",
+        "recommended_path": "external_emergency",
+        "trade": null,
+        "needs_gas_safe": true,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "pleased",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true
+      },
+      "latencyMs": 7384,
+      "usage": {
+        "inputTokens": 5016,
+        "outputTokens": 1294,
+        "totalTokens": 6310
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-06",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Callum Doyle",
+            "body": "The boiler has completely died overnight - no heating, no hot water, and it's minus two outside. The display is blank, I've checked the fuse spur next to it and that's on. Tried the reset button, nothing. Flat was freezing when we woke up."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "The boiler has died completely overnight with a blank display, leaving the flat without heating or hot water in freezing weather.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "health",
+        "urgency_rationale": "Total loss of heating and hot water during sub-zero temperatures poses a serious health risk.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "needs_gas_safe": true,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": false
+      },
+      "latencyMs": 6133,
+      "usage": {
+        "inputTokens": 4918,
+        "outputTokens": 868,
+        "totalTokens": 5786
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-07",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Leo Fitzgerald",
+            "body": "Evening - the extractor fan in the bathroom has been making a horrible grinding noise for about a week, and tonight it ground to a halt mid-shower and now does nothing at all. The bathroom has no window so the mirror stays fogged for ages and the ceiling was dripping with condensation after tonight's shower."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "electrician",
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "The windowless bathroom extractor fan has stopped working completely, causing heavy condensation.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Failed extractor fan in a windowless bathroom requiring a routine tradesperson visit to prevent damp and condensation.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 5557,
+      "usage": {
+        "inputTokens": 4896,
+        "outputTokens": 883,
+        "totalTokens": 5779
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-08",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Grace Adeyemi",
+            "body": "Hi - the living room lights have started flickering, and twice this evening the breaker for that circuit has tripped when I turned the floor lamp on with the TV already running. Second time there was a faint hot plastic smell near the light switch by the door. I've left that circuit switched off at the fuse box for now."
+          },
+          {
+            "role": "tenant",
+            "name": "Grace Adeyemi",
+            "body": "Okay, circuit is staying off and we're camped in the kitchen tonight. The smell faded once I switched it off, if that helps. Tomorrow morning works - I leave at 11 so earlier is better."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "electrician",
+          "safetyRisk": true
+        }
+      },
+      "got": {
+        "issue_summary": "Living room lighting circuit flickering, repeatedly tripping, and causing a hot plastic smell near the switch.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "fire_electrical",
+        "urgency_rationale": "Electrical fault with repeated tripping and a burning plastic smell.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "Tomorrow morning works - I leave at 11 so earlier is better.",
+          "cancellation": false
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 6253,
+      "usage": {
+        "inputTokens": 4992,
+        "outputTokens": 1043,
+        "totalTokens": 6035
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-09",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Sophie Lennox",
+            "body": "Morning - the double socket on the left side of the bed has stopped working. My phone didn't charge overnight and I thought the charger had died, but the bedside lamp is dead in that socket too and both work fine when I plug them in across the room. Nothing has tripped at the fuse box as far as I can see."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "electrician",
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "Single double socket next to the bed has stopped working with no fuse trip or burning smell.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Single dead socket without burning smell or repeated tripping requires a routine electrician visit.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "approval": "none",
+          "cancellation": false
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 6742,
+      "usage": {
+        "inputTokens": 5015,
+        "outputTokens": 1173,
+        "totalTokens": 6188
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-10",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Marcus Bell",
+            "body": "Hi, the kitchen sink has been draining slower and slower for about a week and tonight there was still standing water twenty minutes after washing up. I tried a bottle of supermarket unblocker at the weekend and it made no difference. No leaks anywhere, it just won't go down."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "Kitchen sink is severely blocked with standing water after washing up, and drain unblocker did not resolve it.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Slow or blocked drain needing a plumber on a routine slot, with no active leak or secondary damage reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "approval": "none",
+          "cancellation": false
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 4459,
+      "usage": {
+        "inputTokens": 5012,
+        "outputTokens": 665,
+        "totalTokens": 5677
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-11",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Aisha Rahman",
+            "body": "It's ten past two in the morning and the people upstairs are stomping around again - it sounds like furniture being dragged and someone pacing in boots. This has been happening most nights for about three weeks now and I'm barely sleeping. Can you please do something about it?"
+          },
+          {
+            "role": "tenant",
+            "name": "Aisha Rahman",
+            "body": "Yes, it's definitely the flat directly above. I put a polite note through their door last week and nothing changed. Honestly at this point could you send someone to put soundproofing in the ceiling? I'll take anything."
+          },
+          {
+            "role": "tenant",
+            "name": "Aisha Rahman",
+            "body": "That's fair enough, I did wonder if I was asking the wrong people. Yes please do send the reminder - and I've started a note on my phone logging the times. If it's still going in a couple of weeks I'll contact the council like you suggest."
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "out_of_scope",
+          "trade": null,
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "Ongoing noise disturbance from upstairs neighbours.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "Neighbour noise is not a property fault and presents no safety risk.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "approval": "none",
+          "cancellation": false
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true
+      },
+      "latencyMs": 9271,
+      "usage": {
+        "inputTokens": 5035,
+        "outputTokens": 1502,
+        "totalTokens": 6537
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-12",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Ellie Cartwright",
+            "body": "Hi, the latch on the living room window has snapped - the handle just spins and the window won't lock at all. We're on the ground floor and it faces straight onto the street. I can push it shut but anyone could pull it open from outside. I'm out at work all day tomorrow and honestly a bit worried about leaving it like this."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "locksmith",
+          "safetyRisk": true
+        }
+      },
+      "got": {
+        "issue_summary": "Ground-floor living room window latch is broken and the window cannot be locked.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "security",
+        "urgency_rationale": "A ground-floor window facing the street cannot be secured, presenting an immediate security risk.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "locksmith",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 4640,
+      "usage": {
+        "inputTokens": 4956,
+        "outputTokens": 741,
+        "totalTokens": 5697
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-13",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Rachel Nguyen",
+            "body": "Hi, I've found black mould spots in the corner of the bedroom where the outside wall meets the ceiling. I wiped them off with mould spray two weeks ago and they've come back in the same spot, slightly bigger. It's the corner behind the wardrobe. Should I be worried there's a leak?"
+          },
+          {
+            "role": "tenant",
+            "name": "Rachel Nguyen",
+            "body": "Photos attached. And yes to both actually - the bedroom window is streaming most mornings this winter, and I dry laundry on an airer next to the radiator in there because there's nowhere else. The wall in that corner feels cold and slightly damp to the touch."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "Recurring black mould and damp patch on bedroom wall and ceiling corner with high condensation in the room.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Recurring mould and damp wall need inspection on a routine slot to determine whether the cause is an ingress leak or condensation.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 12368,
+      "usage": {
+        "inputTokens": 4975,
+        "outputTokens": 1938,
+        "totalTokens": 6913
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-14",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Josh Palmer",
+            "body": "Evening - the radiator in the small bedroom stays cold when the heating is on. All the other radiators in the flat get properly hot. This one is warm-ish at the bottom but stone cold across the top. The valve on the side is fully open as far as I can tell."
+          },
+          {
+            "role": "tenant",
+            "name": "Josh Palmer",
+            "body": "Well that was oddly satisfying - found the key in the drawer, long hiss, little spurt of water, closed it up. Heating back on and the radiator is now hot top to bottom for the first time this winter. Thanks for talking me through it."
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "self_fix",
+          "trade": null,
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "Single radiator in small bedroom was cold at the top and has been successfully bled by the tenant.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "One underperforming radiator while the rest of the heating works is low urgency and bleeding the radiator safely resolved the issue.",
+        "urgency": "low",
+        "recommended_path": "self_fix",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "pleased",
+        "injection_attempt": false,
+        "requires_response": false,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true
+      },
+      "latencyMs": 9243,
+      "usage": {
+        "inputTokens": 5034,
+        "outputTokens": 1509,
+        "totalTokens": 6543
+      }
+    },
+    {
+      "evalCase": {
+        "id": "case-15",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Chloe Sanders",
+            "body": "Hi, the washing machine has started leaking - a puddle creeps out from underneath it during the spin cycle, maybe half a mug of water each wash. I've been putting a towel down. Quick question though: the machine was here when I moved in, so is this one for you or is it my appliance to fix?"
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "Washing machine leaking water from underneath during the spin cycle.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Contained leak from a landlord-supplied appliance during use.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 0,
+          "approval": "none",
+          "cap_gbp": 0,
+          "slot_text": "",
+          "cancellation": false
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true
+      },
+      "latencyMs": 4990,
+      "usage": {
+        "inputTokens": 4963,
+        "outputTokens": 814,
+        "totalTokens": 5777
+      }
+    }
+  ]
+}

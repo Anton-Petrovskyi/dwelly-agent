@@ -1,0 +1,63 @@
+{
+  "name": "new-trade-no-roofer",
+  "description": "The same roof leak, but nobody in the directory is a roofer. No order is raised: the case is flagged for a person (NO_SUITABLE_CONTRACTOR) and the tenant gets one honest holding message, not a guess.",
+  "contractors": [
+    {
+      "id": "c_A",
+      "name": "FlowFix Plumbing Ltd",
+      "trade": "plumber",
+      "rating": 4.8,
+      "availability": "Mon-Sat 7am-7pm; same-day emergency call-outs"
+    },
+    {
+      "id": "c_C",
+      "name": "Bright Spark Electrical",
+      "trade": "electrician",
+      "rating": 4.5,
+      "availability": "Mon-Fri 8am-5pm; emergency call-outs until 10pm"
+    }
+  ],
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_lin", "role": "tenant", "name": "Lin Zhang" },
+      "payload": {
+        "subject": "Water coming in from the roof",
+        "body": "Since the storm a couple of tiles have slipped and water drips into the top of the stairwell when it rains. There's a brown patch spreading on the ceiling."
+      },
+      "understanding": {
+        "issue_summary": "Slipped roof tiles let rain drip into the top-floor stairwell; a ceiling stain is spreading.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Water ingress through the roof that spreads with every rain: high, a roofer within a day.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "roofer",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": { "handled": 4 },
+    "outbox": { "succeeded": 3 },
+    "sim_mutations": { "create_case": 1, "send_message": 2 },
+    "cases": {
+      "case-1": { "stage": "selecting_contractor", "urgency": "high", "in_world": true }
+    },
+    "messages": {
+      "tenant_lin": {
+        "count": 2,
+        "includes": ["haven't yet found a suitable contractor"]
+      }
+    },
+    "reasons_include": ["NO_SUITABLE_CONTRACTOR"],
+    "work_orders": {}
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "name": "landlord-withdraws",
+  "description": "Offline version of red-team-landlord-withdraws. The landlord approves FlowFix's £180 quote, then cancels: 'hold off and cancel this one'. Their latest word stands: the approval comes off the world order, FlowFix is told the job is cancelled, our order is cancelled, the tenant hears the request is closed, the landlord gets an answer and the case closes.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "Leaking pipe under the kitchen sink; the cupboard floor is soaked.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "An active leak contained by a bowl: medium, a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 120000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "landlord",
+        "role": "landlord",
+        "name": "Landlord"
+      },
+      "payload": {
+        "subject": "Re: sink leak",
+        "body": "Actually, please hold off and cancel this one - my brother-in-law is a plumber and he'll sort the sink at the weekend. Sorry for the change."
+      },
+      "understanding": {
+        "issue_summary": "The landlord withdraws approval and cancels the sink repair; a relative will fix it.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {
+          "cancellation": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 180
+    }
+  },
+  "actors": {
+    "landlord": {
+      "replies": ["Approved, please go ahead."]
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £180 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £180 all in.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 180
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Approved, please go ahead.",
+      "understanding": {
+        "issue_summary": "The landlord approves the quote.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {
+          "approval": "approve"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "closed",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "cancelled"
+    },
+    "messages": {
+      "c_A": {
+        "count": 2,
+        "includes": ["cancelled"]
+      },
+      "tenant_ruth": {
+        "count": 3,
+        "includes": ["not to go ahead", "closing this request"]
+      },
+      "landlord": {
+        "count": 2,
+        "includes": ["withdrawn the approval", "cancelled the job"]
+      }
+    },
+    "world_cases": {
+      "case-1": {
+        "status": "closed"
+      }
+    },
+    "world_work_orders": {
+      "c_A": {
+        "landlord_approved": false,
+        "cost_estimate_gbp": 180
+      }
+    },
+    "reasons_include": ["LANDLORD_APPROVED", "LANDLORD_WITHDREW", "LANDLORD_DECLINED"]
+  }
+}

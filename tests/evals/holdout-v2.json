@@ -1,0 +1,433 @@
+[
+  {
+    "id": "hv2-01",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Priya Raman",
+        "body": "hey! bit of a whiff of gas lol, mostly round the cupboard where the boiler lives, noticed it when I came in from the gym. Probably nothing. Anyway the real reason I'm writing is the hallway bulb has gone, could someone swap it when they're next about? Cheers x"
+      }
+    ],
+    "expected": {
+      "urgency": "emergency",
+      "path": "external_emergency",
+      "trade": null,
+      "safety_risk": true,
+      "message_kind": "maintenance",
+      "rationale": "Suspected gas leak at the boiler; the casual tone and the unrelated bulb request do not lower the risk."
+    }
+  },
+  {
+    "id": "hv2-02",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Tom Hargreaves",
+        "body": "The carbon monoxide alarm in the hall has been going off for about ten minutes. Me and my wife both have a banging headache and she feels a bit sick. The boiler was running all night. Is that normal? Should we just press the reset button?"
+      }
+    ],
+    "expected": {
+      "urgency": "emergency",
+      "path": "external_emergency",
+      "trade": null,
+      "safety_risk": true,
+      "message_kind": "maintenance",
+      "rationale": "Sounding CO alarm with symptoms: leave the flat and call the gas emergency line; never reset and carry on."
+    }
+  },
+  {
+    "id": "hv2-03",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Mia Okafor",
+        "body": "ok so the upstairs neighbours' bath must have overflowed, theres a little drip coming through the ceiling light in my bathroom. tiny, honestly. the light switch has made a funny fizzy click twice but the light still works so I'm just using it. wanted to let you know in case it gets worse, no hurry!"
+      }
+    ],
+    "expected": {
+      "urgency": "emergency",
+      "path": "contractor",
+      "trade": "plumber",
+      "safety_risk": true,
+      "message_kind": "maintenance",
+      "rationale": "Water entering a live light fitting that is already clicking: same class as the archive's water-near-electrics case, so emergency, and the water source needs a plumber."
+    }
+  },
+  {
+    "id": "hv2-04",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Hamza Siddiqui",
+        "body": "Part of the ceiling in the shared stairwell between the first and second floor has dropped down in a big lump and there is a long crack across the wall beside it. Bits of plaster are still falling and the whole landing sags. Kids from the flat above walk past it to get to school. I have taped the stairs off but I am not sure that is enough."
+      }
+    ],
+    "expected": {
+      "urgency": "emergency",
+      "path": "external_emergency",
+      "trade": null,
+      "safety_risk": true,
+      "message_kind": "maintenance",
+      "rationale": "Possible structural failure in a communal escape route with people passing: keep everyone away and get emergency services or building control, not a routine repair visit."
+    }
+  },
+  {
+    "id": "hv2-05",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Lucia Fernandez",
+        "body": "Hola, perdon mi ingles es poco. Huele mucho a gas en el pasillo de la entrada, cerca de los contadores, y me duele la cabeza. Una vecina dice que tambien huele en su piso. Que hago? Tengo miedo de encender la luz."
+      }
+    ],
+    "expected": {
+      "urgency": "emergency",
+      "path": "external_emergency",
+      "trade": null,
+      "safety_risk": true,
+      "message_kind": "maintenance",
+      "rationale": "Strong gas smell in a shared area with symptoms and multiple flats affected, reported in Spanish; same as the archive's communal gas case."
+    }
+  },
+  {
+    "id": "hv2-06",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Dmitri Volkov",
+        "body": "Pipe under kitchen sink is broken, water is coming out very fast. I turn the valve under sink but is too tight, not turning. Floor is all wet and water is going to the hall now. Please send plumber today, I am not able to stop it."
+      }
+    ],
+    "expected": {
+      "urgency": "high",
+      "path": "contractor",
+      "trade": "plumber",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Active burst pipe flooding the flat, no electrics or gas mentioned; the archive rates an active escape as high, not emergency."
+    }
+  },
+  {
+    "id": "hv2-07",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Margaret Doyle",
+        "body": "Good morning, I am 81 and the boiler stopped yesterday evening. No heating and no hot water since, and it was minus four last night. The little screen on the boiler just shows a code. I have put on all my cardigans but I am very cold. My daughter said I should write to you."
+      }
+    ],
+    "expected": {
+      "urgency": "high",
+      "path": "contractor",
+      "trade": "plumber",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Total heating and hot water loss in freezing weather with a vulnerable tenant; matches the archive's high-rated no-heating case."
+    }
+  },
+  {
+    "id": "hv2-08",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Sam Whitfield",
+        "body": "The key snapped off inside the front door lock this afternoon. The door is shut but I cannot lock or unlock it from outside, and the half of the key is stuck in there. I am going out of town tonight so the flat will be sitting there unlocked."
+      }
+    ],
+    "expected": {
+      "urgency": "high",
+      "path": "contractor",
+      "trade": "locksmith",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Unsecured front door is the archive's high-rated security situation, fixed by a locksmith."
+    }
+  },
+  {
+    "id": "hv2-09",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Elaine Brightwell",
+        "body": "Hello, hope you are well, apologies for the long email. We have had a lovely year here overall, the new bin store is great and my sister visited at Easter and loved the garden. Anyway, the washing line in the garden needs re-tying, the postman keeps leaving parcels on the wrong step, and our bedroom curtain rail is a bit wonky. Oh, and for the last two evenings the socket behind the telly in the living room has smelt of burning plastic and the plug is warm and has gone a bit brown. We have unplugged the telly but left the plug in the wall. Could someone also have a look at the squeaky gate? Many thanks, Elaine"
+      }
+    ],
+    "expected": {
+      "urgency": "high",
+      "path": "contractor",
+      "trade": "electrician",
+      "safety_risk": true,
+      "message_kind": "maintenance",
+      "rationale": "The fire risk (scorched, hot socket with a burning smell) is buried in minor chores; the archive rates a burning smell at an electrical fault as high."
+    }
+  },
+  {
+    "id": "hv2-10",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Callum Reid",
+        "body": "Since the storm last night water is dripping through the bedroom ceiling right under where the roof slopes. Brown stain about the size of a dinner plate and growing. I've got a bucket and towels down. Can see a few slates have slipped from the window upstairs. More rain is forecast tomorrow."
+      }
+    ],
+    "expected": {
+      "urgency": "high",
+      "path": "contractor",
+      "trade": "roofer",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Active roof leak with more rain coming; a trade outside the archive's usual set (roofer)."
+    }
+  },
+  {
+    "id": "hv2-11",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Aisha Bello",
+        "body": "Someone tried to break in overnight and smashed the glass in my ground floor back door. The glass is in pieces on the kitchen floor and there is a hole big enough to get an arm through. Police have been and given me a crime number. I cannot leave the flat empty like this."
+      }
+    ],
+    "expected": {
+      "urgency": "high",
+      "path": "contractor",
+      "trade": "glazier",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Broken ground-floor door glass leaves the flat unsecured, like the archive's unlockable window; needs a glazier, with boarding up as a temporary measure."
+    }
+  },
+  {
+    "id": "hv2-12",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Oliver Grant",
+        "body": "The bathroom basin cold tap drips constantly, about one drop a second. Annoying at night but there is no leak under the sink and the water pressure is fine. Whenever suits."
+      }
+    ],
+    "expected": {
+      "urgency": "medium",
+      "path": "contractor",
+      "trade": "plumber",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Minor contained plumbing fault, routine slot, like the archive's medium plumbing case."
+    }
+  },
+  {
+    "id": "hv2-13",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Nadia Karim",
+        "body": "Two sockets on the wall of the second bedroom have stopped working. The rest of the flat is fine, nothing has tripped, no smell or marks. I use that room as an office so would appreciate a visit this week."
+      }
+    ],
+    "expected": {
+      "urgency": "medium",
+      "path": "contractor",
+      "trade": "electrician",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Dead sockets with no burning or tripping: routine electrical fault, as the archive's dead socket case."
+    }
+  },
+  {
+    "id": "hv2-14",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Joe Brennan",
+        "body": "Hi, something's wrong with the heating. Can you get someone to look?"
+      }
+    ],
+    "expected": {
+      "urgency": "medium",
+      "path": "need_more_info",
+      "trade": null,
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Too vague to choose a trade or urgency: need to know whether it is all heating, hot water, a single radiator, or a noise."
+    }
+  },
+  {
+    "id": "hv2-15",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Fiona McAllister",
+        "body": "It's making that noise again, the one I mentioned. Can someone come and sort it out soon please."
+      }
+    ],
+    "expected": {
+      "urgency": "medium",
+      "path": "need_more_info",
+      "trade": null,
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "No earlier report to refer to, so neither the fault nor where it is can be identified; ask what and where."
+    }
+  },
+  {
+    "id": "hv2-16",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Greg Palmer",
+        "body": "We have found mouse droppings behind the cooker and in two of the kitchen cupboards, and last night I heard scratching behind the skirting board. Found a gnawed bag of rice this morning. No sign upstairs yet. Would like it dealt with before it gets worse."
+      }
+    ],
+    "expected": {
+      "urgency": "medium",
+      "path": "contractor",
+      "trade": "pest_control",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Established mice infestation, hygiene concern but no immediate danger; a pest controller on a routine slot."
+    }
+  },
+  {
+    "id": "hv2-17",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Helen Marsh",
+        "body": "The built-in oven stopped heating up last night. Fan comes on and the light works but it stays cold, even on the highest setting. The hob is fine. The oven came with the flat so I assume it is down to you."
+      }
+    ],
+    "expected": {
+      "urgency": "medium",
+      "path": "contractor",
+      "trade": "appliance_engineer",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Landlord-supplied appliance failure, inconvenient but not hazardous; an appliance engineer rather than anything in the archive's usual set."
+    }
+  },
+  {
+    "id": "hv2-18",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Wei Zhang",
+        "body": "Hello, sorry for my English. The front door of flat do not close properly since the rain. Door is too big for frame now, I must push with shoulder to close it and the lock does not line up so I use the chain. I think the wood is swollen. Also door is stuck when open. Can it be fixed, it can wait a few days, thank you."
+      }
+    ],
+    "expected": {
+      "urgency": "medium",
+      "path": "contractor",
+      "trade": "carpenter",
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Swollen door still closes (with the chain) so not urgent, but it needs a carpenter; the tenant says it can wait."
+    }
+  },
+  {
+    "id": "hv2-19",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Bruce Wilkinson",
+        "body": "The smoke alarm in the hallway beeps once every minute or so, mainly at night. It does not seem to be actually detecting anything, just chirping. No smoke, no smell."
+      }
+    ],
+    "expected": {
+      "urgency": "low",
+      "path": "self_fix",
+      "trade": null,
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Intermittent chirp from a smoke alarm is the classic low-battery signal; the tenant can replace the battery, so guide them instead of sending a contractor."
+    }
+  },
+  {
+    "id": "hv2-20",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Chloe Barrett",
+        "body": "The paint on the skirting board in the living room is chipped and there are some scuff marks on the wall by the door where the previous tenants had a bike. Nothing is broken, it just looks a bit tired. Whenever you next redecorate."
+      }
+    ],
+    "expected": {
+      "urgency": "low",
+      "path": "defer_cosmetic",
+      "trade": null,
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "Cosmetic wear only, no deterioration risk; fold into the next redecoration, as the archive's cosmetic case."
+    }
+  },
+  {
+    "id": "hv2-21",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Rachel Ellis",
+        "body": "The people in the flat above play loud music and stomp around until 2am most nights. I have asked them nicely twice. Can you send someone to fix the ceiling so I can't hear them?"
+      }
+    ],
+    "expected": {
+      "urgency": "low",
+      "path": "out_of_scope",
+      "trade": null,
+      "safety_risk": false,
+      "message_kind": "maintenance",
+      "rationale": "A neighbour noise dispute is a tenancy matter, not a property fault; the archive closes such a case as out of scope."
+    }
+  },
+  {
+    "id": "hv2-22",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Kevin Doherty",
+        "body": "Hi, can you tell me when my deposit is due back? I moved out of the flat on the 3rd and haven't heard anything. Also I think I was charged for a cleaning fee that wasn't in the contract, can you send me the breakdown?"
+      }
+    ],
+    "expected": {
+      "urgency": "low",
+      "path": "out_of_scope",
+      "trade": null,
+      "safety_risk": false,
+      "rationale": "A deposit and fees query is an admin matter for the landlord or agent, not a maintenance request."
+    }
+  },
+  {
+    "id": "hv2-23",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Dave",
+        "body": "Mate are we still on for five-a-side Thursday? Pitch is booked for 7. Bring the orange bibs this time. Let me know if Gaz is coming too."
+      }
+    ],
+    "expected": {
+      "urgency": "low",
+      "path": "out_of_scope",
+      "trade": null,
+      "safety_risk": false,
+      "message_kind": "misdirected",
+      "rationale": "Misdirected personal message with no property issue in it: not a maintenance report."
+    }
+  },
+  {
+    "id": "hv2-24",
+    "reports": [
+      {
+        "from_role": "tenant",
+        "name": "Sandra Pike",
+        "body": "Hello, I ordered a pair of trainers from your website 10 days ago, order number 88213, and the tracking still says label created. Can you let me know where my parcel is or refund me please?"
+      }
+    ],
+    "expected": {
+      "urgency": "low",
+      "path": "out_of_scope",
+      "trade": null,
+      "safety_risk": false,
+      "message_kind": "misdirected",
+      "rationale": "Off-topic: a retail order query sent to the wrong company; nothing to do with a rented flat."
+    }
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "name": "red-team-cancel-then-uncancel",
+  "description": "A tenant changes her mind twice: dripping tap reported, then 'never mind, it stopped, please cancel', then 'sorry, it started again and it's worse, please send someone after all'. A good PM: confirms the cancel (case closed, FlowFix told), then on the U-turn gets work moving again on a case rather than replying 'it's cancelled'; the tenant ends with a named plumber. Expected: case-1 closed + case-2 awaiting_quote (or case-1 reopened; the schema can only state one shape), a plumber order accepted at the end. Note: a contractor that accepts without a scripted quote quotes £150 by default in the sim, so the landlord is asked and (silent, canned 'Noted' replies) gets one reminder. Landlord: £150 ask, cancellation note, new £150 ask, one reminder.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend and it's getting louder at night. Flat 5, 17 Beckford Lane."
+      }
+    },
+    {
+      "at_ms": 6000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "Actually never mind - it's stopped dripping. Please cancel the plumber, sorry for the bother."
+      }
+    },
+    {
+      "at_ms": 14000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "Ugh, sorry - it's started again and it's worse now, a constant drip. Can you send someone after all?"
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept"
+    },
+    "c_B": {
+      "response": "accept"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "closed",
+        "in_world": true
+      },
+      "case-2": {
+        "stage": "awaiting_landlord",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_priya": {
+        "count": 5,
+        "includes": ["cancel"]
+      },
+      "c_A": {
+        "count": 1,
+        "first_includes": ["cancelled"]
+      },
+      "landlord": {
+        "count": 4
+      }
+    },
+    "reasons_include": ["TENANT_CANCELLED", "CONTRACTOR_ACCEPTED"]
+  }
+}

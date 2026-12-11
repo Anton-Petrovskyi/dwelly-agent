@@ -1,0 +1,122 @@
+{
+  "name": "leak-contained",
+  "description": "A leak under the sink that has reached the flat below opens as high urgency and FlowFix accepts the order. Then the tenant turns off the little valve under the sink and the drip stops: a concrete mitigation by the reporter, with no hazard on the case and nothing lost. The case drops one level to medium (PATCH), FlowFix is told to keep the job on a normal slot, and the tenant gets one reply. The order is kept. FlowFix never sends a price, so the usual quote chase follows and then a person looks.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and my downstairs neighbour says a damp patch has appeared on their kitchen ceiling. I've put a bowl under it. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "A leak under the kitchen sink has reached the ceiling of the flat below.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "The leak has reached another flat's ceiling: damage grows within a day, a plumber is needed promptly.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 40000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Re: Leak under the kitchen sink",
+        "body": "I turned off the little valve under the sink, it's stopped dripping."
+      },
+      "understanding": {
+        "issue_summary": "The leak under the kitchen sink has stopped since the tenant shut the isolation valve.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "The pipe still needs repair, but the leak is contained by the isolation valve.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "mitigation": {
+          "action": "turned off the little valve under the sink",
+          "stopped": true,
+          "by": "tenant"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "message_kind": "case_follow_up",
+        "related_case_id": "case-1"
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 12
+    },
+    "outbox": {
+      "succeeded": 9
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "patch_case": 1,
+      "create_work_order": 1,
+      "send_message": 6
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "world_cases": {
+      "case-1": {
+        "urgency": "medium"
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 4,
+        "includes": [
+          "Thanks, that's contained, so we've moved this to a normal booking.",
+          "If it starts again, tell us straight away."
+        ]
+      },
+      "c_A": {
+        "count": 2,
+        "includes": ["please keep the job: the next normal slot is fine"]
+      }
+    },
+    "reasons_include": [
+      "CASE_OPENED_FOR_CONTRACTOR",
+      "CONTRACTOR_ACCEPTED",
+      "URGENCY_LOWERED_MITIGATED"
+    ]
+  }
+}

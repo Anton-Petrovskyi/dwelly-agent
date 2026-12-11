@@ -1,0 +1,59 @@
+{
+  "name": "neighbour-noise",
+  "description": "A tenant complains about neighbours stomping at 2am. Not a property fault: a polite reply with practical guidance (noise diary, council environmental health), no world case so the landlord is not bothered, no contractor.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_aisha",
+        "role": "tenant",
+        "name": "Aisha Okafor"
+      },
+      "payload": {
+        "subject": "Noise at night",
+        "body": "It's ten past two in the morning and the people upstairs are stomping around again - it sounds like furniture being dragged and someone pacing in boots. This has been happening most nights for about three weeks now and I'm barely sleeping. Can you please do something about it?"
+      },
+      "understanding": {
+        "issue_summary": "Neighbours upstairs are stomping and dragging furniture most nights at 2am.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "Not a property fault: neighbour behaviour.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 2
+    },
+    "outbox": {
+      "succeeded": 1
+    },
+    "sim_mutations": {
+      "send_message": 1
+    },
+    "cases": {
+      "case-1": {
+        "stage": "out_of_scope",
+        "in_world": false
+      }
+    },
+    "messages": {
+      "tenant_aisha": {
+        "count": 1,
+        "includes": ["noise diary", "environmental health"]
+      }
+    },
+    "reasons_include": ["OUT_OF_SCOPE_NOT_PROPERTY_FAULT"]
+  }
+}

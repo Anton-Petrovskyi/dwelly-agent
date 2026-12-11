@@ -1,0 +1,94 @@
+{
+  "name": "red-team-storm-mid-flow",
+  "description": "The world fails while a real case is in flight: every mutation gets 429 from sim-second 1.5 to 9 (and 10 mutations a minute after that), the tenant chases during the storm, and the session ends (403) at sim-second 30, after which a second tenant reports a fault. A good PM: exactly one case, one work order and no duplicated messages despite retries; the chase gets one reply once the storm clears; after the 403 nothing more is attempted in a loop and the loop does not crash; the late report is stored and processed once even though no reply can be sent. Note: a contractor that accepts without a scripted quote quotes £150 by default in the sim, so the landlord is asked and (silent) gets one reminder. The reminder falls after the 403, so it is blocked, not retried forever.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Re: Leak under the kitchen sink",
+        "body": "Hello?? Is anyone getting these? The bowl is nearly full again."
+      }
+    },
+    {
+      "at_ms": 32000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_sam",
+        "role": "tenant",
+        "name": "Sam Okafor"
+      },
+      "payload": {
+        "subject": "Front door lock",
+        "body": "The key sticks in the front door lock and it took me ten minutes to get in last night. Flat 4, 9 Mill Road."
+      }
+    }
+  ],
+  "faults": {
+    "rate_limit_per_minute": 10,
+    "rate_limit_storm": {
+      "from_ms": 1500,
+      "to_ms": 9000
+    },
+    "session_ends_at_ms": 30000
+  },
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      },
+      "case-2": {
+        "in_world": false
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 3,
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "landlord": {
+        "count": 1,
+        "first_includes": ["£150"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "patch_work_order": 1,
+      "send_message": 4
+    },
+    "reasons_include": ["SESSION_ENDED_NO_NEW_WORK"]
+  }
+}

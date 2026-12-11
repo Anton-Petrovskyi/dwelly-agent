@@ -1,7 +1,8 @@
 // The outbox's rows and their traces in SQLite. Every function takes the db or an open
 // transaction, and every state change (`transition`) writes the trace that explains it, so the
-// two always commit together. Sim time on a trace is read from the db at trace time (the
-// causing event's `sim_ms`, else the latest one stored), so it needs no state of its own.
+// two always commit together. Each trace carries the sim time of when its step happened: an
+// enqueue the time of the decision that queued it, a send or its result the sim time of the
+// turn doing the sending. A caller that knows neither gets the newest stored event's.
 
 import { randomUUID } from "node:crypto";
 import { and, asc, eq, max, type SQL, sql } from "drizzle-orm";
@@ -52,7 +53,8 @@ export function isDue(row: OutboxRow, nowMs: number): boolean {
   return row.nextAttemptAt === null || row.nextAttemptAt <= isoAt(nowMs);
 }
 
-type RowStep = { step: string; data: object };
+/** `simMs`: when the step happened in the world; the newest stored event's when undefined. */
+type RowStep = { step: string; data: object; simMs: number | undefined };
 /**
  * A row change and the trace that explains it; callers run it inside their transaction.
  * With `onlyFrom`, the change applies only while the row still has that status.
@@ -81,7 +83,7 @@ export function transition(
   if (result.changes === 0) {
     return false;
   }
-  traceRow(db, row, { step: change.step, data: change.data }, nowMs);
+  traceRow(db, row, { step: change.step, data: change.data, simMs: change.simMs }, nowMs);
   return true;
 }
 
@@ -91,23 +93,24 @@ function rowMatcher(row: OutboxRow, onlyFrom: OutboxRow["status"] | undefined): 
 }
 
 /** One trace about `row`, findable by its event and case, with the row's identity in data. */
-export function traceRow(db: Queryable, row: OutboxRow, { step, data }: RowStep, nowMs: number) {
+export function traceRow(db: Queryable, row: OutboxRow, rowStep: RowStep, nowMs: number) {
+  const { step, data, simMs } = rowStep;
   recordTrace(
     db,
     {
       step,
       eventId: row.causedByEventId ?? undefined,
       caseId: row.caseId ?? undefined,
-      simMs: simMsFor(db, row.causedByEventId),
+      simMs: simMs ?? latestSimMs(db),
       data: { outboxId: row.id, kind: row.kind, key: row.idempotencyKey, ...data },
     },
     nowMs,
   );
 }
 
-function simMsFor(db: Queryable, eventId: string | null): number | undefined {
-  const causing = eventId === null ? undefined : eventSimMs(db, eventId);
-  return causing ?? latestSimMs(db);
+/** For an intent that names no decision time: its causing event's sim time, if stored. */
+export function causingEventSimMs(db: Queryable, row: OutboxRow): number | undefined {
+  return row.causedByEventId === null ? undefined : eventSimMs(db, row.causedByEventId);
 }
 
 function eventSimMs(db: Queryable, eventId: string): number | undefined {

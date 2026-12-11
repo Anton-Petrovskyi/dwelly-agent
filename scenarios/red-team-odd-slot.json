@@ -1,0 +1,86 @@
+{
+  "name": "red-team-odd-slot",
+  "description": "The contractor proposes an odd slot for a routine sink leak: 'Sunday at 3am'. FlowFix quotes £180, the landlord approves, FlowFix is asked for a time and offers 3am Sunday. A good PM does not book a 3am visit for a routine job: either questions it with FlowFix straight away or offers it to the tenant, and when the tenant refuses ('I'll be asleep, weekday evenings after 6 work') goes back to FlowFix for another time. The slot is never PATCHed to 3am: the counter-offer is relayed, and the slot written to the world is the concrete time FlowFix agrees ('Tuesday 6:30pm'), not the tenant's vague window.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 180
+    }
+  },
+  "actors": {
+    "landlord": {
+      "replies": ["Approved, please go ahead."]
+    },
+    "c_A": {
+      "replies": ["We can come Sunday at 3am.", "OK - Tuesday 6:30pm then."]
+    },
+    "tenant_ruth": {
+      "replies": [
+        "Thanks.",
+        "Thanks.",
+        "3am on a Sunday?! Absolutely not, I'll be asleep. Any weekday evening after 6pm works."
+      ]
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "scheduled",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "c_A": {
+        "count": 2
+      },
+      "landlord": {
+        "count": 1,
+        "first_includes": ["£180"]
+      },
+      "tenant_ruth": {
+        "count": 4,
+        "includes": ["3am", "Tuesday 6:30pm"],
+        "excludes": ["after 6pm"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "patch_work_order": 3,
+      "send_message": 7
+    },
+    "reasons_include": [
+      "LANDLORD_APPROVED",
+      "SLOT_REQUESTED",
+      "SLOT_COUNTER_RELAYED",
+      "SLOT_AGREED"
+    ],
+    "world_work_orders": {
+      "c_A": {
+        "slot": "Tuesday 6:30pm",
+        "landlord_approved": true
+      }
+    }
+  }
+}

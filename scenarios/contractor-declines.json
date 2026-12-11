@@ -1,0 +1,80 @@
+{
+  "name": "contractor-declines",
+  "description": "FlowFix declines the leak job (fully booked). The order is marked declined and the next best plumber (Thames & Vale) gets an order and accepts. Two orders, never two pending at once. The leak is routine (medium), so the tenant hears only who is coming, not about the delay. The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "The pipe under the kitchen sink is leaking steadily into the cupboard.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A steady but contained leak under the sink: a real fault for a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "decline"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 9
+    },
+    "outbox": {
+      "succeeded": 7
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 4,
+      "create_work_order": 2
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 3,
+        "includes": ["Thames & Vale Plumbing"]
+      },
+      "c_B": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "CONTRACTOR_DECLINED",
+      "CONTRACTOR_CHOSEN",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_A": "declined",
+      "c_B": "accepted"
+    }
+  }
+}

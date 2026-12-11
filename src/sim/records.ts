@@ -116,7 +116,7 @@ export class Records {
     return updated;
   }
 
-  /** Every message gets exactly one reply (spec). */
+  /** Every message gets exactly one reply (spec), unless the scenario has the actor fall silent. */
   sendMessage(actorId: string, message: Schemas["ActorMessage"]): NotFound | undefined {
     const actor = this.options.cast.find(actorId);
     if (actor === undefined) {
@@ -124,7 +124,9 @@ export class Records {
     }
     this.sentMessages.push({ sim_ms: this.options.clock.simMs(), actor_id: actorId, ...message });
     const reply = this.options.cast.nextReplyText(actor);
-    this.react(actorReply(actor, reply, message.subject, this.reactionAt()));
+    if (reply !== undefined) {
+      this.react(actorReply(actor, reply, message.subject, this.reactionAt()));
+    }
     return undefined;
   }
 

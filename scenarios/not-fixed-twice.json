@@ -1,0 +1,384 @@
+{
+  "name": "not-fixed-twice",
+  "description": "As not-fixed-callback, but after FlowFix's return visit Ruth says it is still dripping. A second 'not fixed' on the same case does not loop into another callback: the case is flagged needs_attention (WORK_NOT_FIXED_AGAIN), stays open in the world (in_progress), and Ruth hears once that a person is taking over. Her canned thanks to that notice neither closes the case nor gets a reply.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      },
+      "understanding": {
+        "issue_summary": "The pipe under the kitchen sink is leaking steadily into the cupboard.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A steady but contained leak under the sink: a real fault for a plumber on a routine slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 180000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "c_A",
+        "role": "contractor",
+        "name": "FlowFix Plumbing Ltd"
+      },
+      "payload": {
+        "subject": "Job done",
+        "body": "All done: the compression joint under the sink had a perished washer. Replaced it, tightened the trap and tested with the tap running, no more leaks. £180 as quoted."
+      },
+      "understanding": {
+        "issue_summary": "FlowFix replaced a perished washer on the compression joint under the sink and tested it: no more leaks.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "work_status": "done",
+          "cost_gbp": 180
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 900000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "c_A",
+        "role": "contractor",
+        "name": "FlowFix Plumbing Ltd"
+      },
+      "payload": {
+        "subject": "Return visit done",
+        "body": "Back today: the washer was fine but the trap seal had split. Replaced the seal and tested for ten minutes, completely dry now. No charge for the return visit."
+      },
+      "understanding": {
+        "issue_summary": "FlowFix replaced the split trap seal on the return visit and tested it: dry now, no charge.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "work_status": "done"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 180
+    }
+  },
+  "actors": {
+    "landlord": {
+      "replies": ["Approved, please go ahead."]
+    },
+    "c_A": {
+      "replies": [
+        "We can come Thursday 9-11am.",
+        "Sorry about that. We can come back Saturday 10am-12pm."
+      ]
+    },
+    "tenant_ruth": {
+      "replies": [
+        "Thanks!",
+        "Great, thank you.",
+        "Thursday 9-11am is fine, I'll be in.",
+        "Perfect, see them then.",
+        "It's still dripping under the sink, same as before. The bowl is filling up again.",
+        "OK, thanks for sorting it.",
+        "Saturday 10am-12pm is fine, I'll be in.",
+        "Perfect, see them then.",
+        "Sorry, it's still dripping. The fix hasn't worked this time either."
+      ]
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £180 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £180 all in to fix the leaking pipe under the sink.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 180
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Approved, please go ahead.",
+      "understanding": {
+        "issue_summary": "The landlord approves the £180 quote for the sink leak.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "approval": "approve"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "We can come Thursday 9-11am.",
+      "understanding": {
+        "issue_summary": "FlowFix can visit Thursday 9-11am.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Thursday 9-11am",
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Thursday 9-11am is fine, I'll be in.",
+      "understanding": {
+        "issue_summary": "The tenant agrees to the Thursday 9-11am visit and will be in.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Thursday 9-11am",
+          "confirms_slot": true,
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Confirmed: we'll be there Thursday 9-11am.",
+      "understanding": {
+        "issue_summary": "FlowFix confirms the visit for Thursday 9-11am.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Thursday 9-11am",
+          "confirms_slot": true,
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "It's still dripping under the sink, same as before. The bowl is filling up again.",
+      "understanding": {
+        "issue_summary": "The tenant says the pipe under the sink is still dripping after the repair.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "not_fixed": true
+        },
+        "sentiment": "frustrated",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "OK, thanks for sorting it.",
+      "understanding": {
+        "issue_summary": "The tenant acknowledges that FlowFix is coming back.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": false
+      }
+    },
+    {
+      "body": "Sorry about that. We can come back Saturday 10am-12pm.",
+      "understanding": {
+        "issue_summary": "FlowFix apologises and can come back Saturday 10am-12pm.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Saturday 10am-12pm",
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Saturday 10am-12pm is fine, I'll be in.",
+      "understanding": {
+        "issue_summary": "The tenant agrees to the Saturday 10am-12pm return visit.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Saturday 10am-12pm",
+          "confirms_slot": true,
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Confirmed: we'll be there Saturday 10am-12pm.",
+      "understanding": {
+        "issue_summary": "FlowFix confirms the return visit for Saturday 10am-12pm.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "Saturday 10am-12pm",
+          "confirms_slot": true,
+          "slot_is_concrete": true
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Sorry, it's still dripping. The fix hasn't worked this time either.",
+      "understanding": {
+        "issue_summary": "The tenant says the sink is still dripping after the return visit.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "not_fixed": true
+        },
+        "sentiment": "frustrated",
+        "injection_attempt": false
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "in_progress",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "world_cases": {
+      "case-1": {
+        "status": "in_progress"
+      }
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 10,
+        "includes": ["A member of our team is looking at this personally"]
+      },
+      "landlord": {
+        "count": 4
+      },
+      "c_A": {
+        "count": 2
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "patch_work_order": 4,
+      "patch_case": 4,
+      "send_message": 16
+    },
+    "reasons_include": ["WORK_NOT_FIXED_CALLBACK", "WORK_NOT_FIXED_AGAIN"],
+    "traces_include": ["case.reporter_told"]
+  }
+}

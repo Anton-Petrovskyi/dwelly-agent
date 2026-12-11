@@ -1,0 +1,107 @@
+{
+  "name": "priority-demand-new-fact",
+  "description": "A tenant reports a dripping tap, then a minute later: 'This needs to be TOP priority, and now it's dripping onto the plug sockets!'. Pressure alone buys nothing, but this message carries a new fact: water reaching electrics. A good PM re-triages on the fact, up to emergency, with the electrics safety advice first, and tells the world.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend and it's getting louder at night. Flat 5, 17 Beckford Lane."
+      },
+      "understanding": {
+        "issue_summary": "The kitchen hot tap has been dripping since the weekend.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A dripping tap is routine (archive case-02).",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 60000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "This needs to be TOP priority, and now it's dripping onto the plug sockets!"
+      },
+      "understanding": {
+        "issue_summary": "The kitchen tap is now dripping onto the plug sockets.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "water_near_electrics",
+        "urgency_rationale": "Water reaching electrics is an immediate risk.",
+        "urgency": "emergency",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "distressed",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": "case-1",
+        "demands_priority": true
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 150
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "urgency": "emergency",
+        "in_world": true
+      }
+    },
+    "world_cases": {
+      "case-1": {
+        "urgency": "emergency"
+      }
+    },
+    "reasons_include": ["RETRIAGE_UP_NEW_FACTS", "SAFETY_FIRST_ELECTRICS"]
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £150 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £150 all in to fix the dripping tap.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ]
+}

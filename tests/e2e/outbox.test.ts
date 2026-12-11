@@ -104,7 +104,7 @@ describe("end to end: the outbox under world faults (rate-limit-storm)", () => {
       .all()
       .filter((e) => e.simMs >= sessionEndsAt);
     expect(lateEvents.length).toBeGreaterThan(0);
-    expect(lateEvents.every((event) => event.outcome === "unrecognised")).toBe(true);
+    expect(lateEvents.every((event) => event.outcome === "handled")).toBe(true);
   });
 
   it("with DRY_RUN=true, skips every seeded intent and the world records no mutation", async () => {

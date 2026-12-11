@@ -6,6 +6,15 @@ describe("trace command line", () => {
     expect(readTraceArgs(["--db", "/tmp/run/world.db", "evt_7", "--json"])).toEqual({
       id: "evt_7",
       json: true,
+      surprises: false,
+      db: "/tmp/run/world.db",
+    });
+  });
+
+  it("reads --surprises", () => {
+    expect(readTraceArgs(["--surprises", "--db", "/tmp/run/world.db"])).toMatchObject({
+      id: undefined,
+      surprises: true,
       db: "/tmp/run/world.db",
     });
   });
@@ -17,6 +26,7 @@ describe("trace command line", () => {
     expect(readTraceArgs(args)).toEqual({
       id: "evt_1",
       json: false,
+      surprises: false,
       db: "/tmp/dwelly-smoke/world-abc.db",
     });
   });

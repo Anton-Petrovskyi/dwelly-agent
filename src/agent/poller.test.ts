@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readCursor, writeCursor } from "../db/agent-state";
+import { caughtUpAt, readCursor, writeCursor } from "../db/agent-state";
 import type { Db } from "../db/client";
 import { events } from "../db/schema";
 import {
@@ -74,6 +74,25 @@ describe("pollOnce and the event store", () => {
 
     expect(await result).toMatchObject({ ok: true, stored: 0, cursorMoved: false });
     expect(readCursor(db)).toBe(42);
+  });
+
+  it("marks the feed caught up at the first poll that returns nothing, and keeps that time", async () => {
+    const db = freshDb();
+    expect(caughtUpAt(db)).toBeUndefined();
+
+    await poll(db, answerFromFeed([worldEvent("evt_1", 1)])).result;
+    expect(caughtUpAt(db)).toBeUndefined();
+    await poll(db, answerFromFeed([])).result;
+    const first = caughtUpAt(db);
+    await pollOnce({
+      db,
+      client: fakeWorld(answerFromFeed([])).client,
+      now: () => Date.parse("2030-01-01T00:00:00.000Z"),
+      logger: silentLogger,
+    });
+
+    expect(first).toBe(fakeClock().now());
+    expect(caughtUpAt(db)).toBe(first);
   });
 
   it("traces an invalid envelope with its raw JSON and still stores the rest", async () => {

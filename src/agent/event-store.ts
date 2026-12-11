@@ -13,6 +13,7 @@ import { parseEvent, type WorldEvent } from "../world/event-schema";
 
 export type StoredEvent = typeof events.$inferSelect;
 type EventOutcome = NonNullable<StoredEvent["outcome"]>;
+type Merged = { outcome: EventOutcome; groupId: string; caseId: string | null };
 
 export type Batch = { events: unknown[]; nextCursor: number };
 type StoreSummary = { stored: number; duplicate: number; invalid: number };
@@ -31,7 +32,7 @@ export function storeBatch(db: Db, batch: Batch, nowMs: number): StoreSummary {
   });
 }
 
-/** Stored events not yet processed, in feed order. */
+/** Stored events not yet processed, in feed order (a retry that is not due yet included). */
 export function pendingEvents(db: Queryable): StoredEvent[] {
   return db
     .select()
@@ -39,6 +40,22 @@ export function pendingEvents(db: Queryable): StoredEvent[] {
     .where(isNull(events.processedAt))
     .orderBy(asc(events.cursor))
     .all();
+}
+
+/** One more failed try: the event stays pending until `retryAtMs`. */
+export function scheduleRetry(db: Queryable, event: StoredEvent, retryAtMs: number): void {
+  db.update(events)
+    .set({ attempts: event.attempts + 1, retryAt: isoAt(retryAtMs) })
+    .where(eq(events.id, event.id))
+    .run();
+}
+
+/** Not tried (the LLM is known to be down): it waits until `retryAtMs`, the try not counted. */
+export function scheduleWait(db: Queryable, eventId: string, retryAtMs: number): void {
+  db.update(events)
+    .set({ retryAt: isoAt(retryAtMs) })
+    .where(eq(events.id, eventId))
+    .run();
 }
 
 export function markProcessed(
@@ -51,6 +68,20 @@ export function markProcessed(
     .set({ processedAt: isoAt(nowMs), outcome })
     .where(eq(events.id, eventId))
     .run();
+}
+
+/** A fragment merged into the group led by `groupId`: handled with it, on the same case. */
+export function markMerged(db: Queryable, eventId: string, merged: Merged, nowMs: number): void {
+  db.update(events)
+    .set({ processedAt: isoAt(nowMs), ...merged })
+    .where(eq(events.id, eventId))
+    .run();
+}
+
+/** The case an event was routed to, if any. */
+export function caseOfEvent(db: Queryable, eventId: string): string | null {
+  const row = db.select({ caseId: events.caseId }).from(events).where(eq(events.id, eventId)).get();
+  return row?.caseId ?? null;
 }
 
 function storeOne(tx: Queryable, raw: unknown, nowMs: number): StoreResult {

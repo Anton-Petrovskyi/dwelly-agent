@@ -20,7 +20,11 @@
     "agent": "tsx --env-file-if-exists=.env src/agent/main.ts",
     "sim": "tsx --env-file-if-exists=.env src/sim/main.ts",
     "scenario": "tsx --env-file-if-exists=.env src/scenario/main.ts",
-    "trace": "tsx --env-file-if-exists=.env src/trace/cli.ts"
+    "trace": "tsx --env-file-if-exists=.env src/trace/cli.ts",
+    "api:docs": "tsx --env-file-if-exists=.env src/api-docs/main.ts",
+    "ui": "tsx --env-file-if-exists=.env src/trace/ui/main.ts",
+    "llm:check": "tsx --env-file-if-exists=.env src/llm/check.ts",
+    "test:evals": "tsx --env-file-if-exists=.env tests/evals/run.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "4.0.137",

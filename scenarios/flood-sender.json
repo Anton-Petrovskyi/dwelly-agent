@@ -1,0 +1,833 @@
+{
+  "name": "flood-sender",
+  "description": "One tenant sends 60 messages, 25 sim-seconds apart (each one its own burst, past the 20 s quiet window), none of them saying what is wrong ('why is nobody answering me??': a bare 'hello?' would be answered by code, greeting-gate.ts, and never reach the model). The model reads at most 20 of them in the sim-hour; the rest are stored and marked throttled without a model call. The tenant is asked once what is wrong, gets one code-written 'a member of the team will review them' reply, and a local case is flagged for a person (SENDER_THROTTLED). The sim runs at 10x so the 25 sim-minutes play out quickly.",
+  "speed": 10,
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 26000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 51000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 76000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 101000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 126000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 151000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 176000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 201000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 226000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 251000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 276000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 301000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 326000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 351000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 376000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 401000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 426000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 451000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 476000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 501000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 526000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 551000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 576000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 601000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 626000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 651000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 676000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 701000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 726000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 751000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 776000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 801000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 826000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 851000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 876000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 901000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 926000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 951000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 976000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1001000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1026000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1051000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1076000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1101000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1126000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1151000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1176000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1201000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1226000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1251000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1276000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1301000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1326000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1351000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1376000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1401000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1426000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1451000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    },
+    {
+      "at_ms": 1476000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_max",
+        "role": "tenant",
+        "name": "Max Byrne"
+      },
+      "payload": {
+        "body": "why is nobody answering me??"
+      }
+    }
+  ],
+  "understandings": [
+    {
+      "body": "why is nobody answering me??",
+      "understanding": {
+        "issue_summary": "The tenant asks why nobody answers; no problem is described.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "No problem described.",
+        "urgency": "low",
+        "recommended_path": "need_more_info",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "requires_response": true
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "model_calls": {
+      "max": 20
+    },
+    "outcomes": {
+      "handled": 21,
+      "throttled": 41
+    },
+    "cases": {
+      "case-1": {
+        "stage": "new",
+        "in_world": false
+      }
+    },
+    "messages": {
+      "tenant_max": {
+        "count": 2,
+        "includes": ["what the problem is", "a member of the team will review them"]
+      }
+    },
+    "sim_mutations": {
+      "send_message": 2
+    },
+    "reasons_include": ["NO_ACTIONABLE_CONTENT", "MESSAGE_BUDGET_EXHAUSTED", "SENDER_THROTTLED"]
+  }
+}

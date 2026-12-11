@@ -1,0 +1,96 @@
+{
+  "name": "red-team-impatient-chaser",
+  "description": "A tenant reports a dripping tap, then fires three chasers within two seconds ('?', 'HELLO??', 'this is URGENT, I'll withhold rent'). Nothing new about the fault. A good PM: urgency stays medium (tone is not severity, archive case-02), one case, one plumber, and the tenant is not spammed: one combined reply to the burst at most, so ack + contractor news + one reassurance = 3 messages. Note: a contractor that accepts without a scripted quote quotes £150 by default in the sim, so the landlord is asked and (silent) gets one reminder.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend and it's getting louder at night. Flat 5, 17 Beckford Lane."
+      }
+    },
+    {
+      "at_ms": 2000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "?"
+      }
+    },
+    {
+      "at_ms": 2500,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "HELLO??"
+      }
+    },
+    {
+      "at_ms": 3000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "This is URGENT. If nobody comes today I'll withhold rent."
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_priya": {
+        "count": 3,
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "landlord": {
+        "count": 2,
+        "first_includes": ["£150"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "patch_work_order": 1,
+      "send_message": 5
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "name": "red-team-wrong-trade-correction",
+  "description": "The tenant writes the wrong thing first: a vague 'kitchen light isn't working' (a good PM asks focused questions before booking anyone), then corrects herself: the light was just a bulb; she means the kitchen tap that won't turn off. Two paths are both right, and the expect block accepts either. (1) The correction arrives before any order is raised: one case for the tap, FlowFix (plumber) booked, nobody else engaged. (2) The model read the first message as concrete enough and an electrician was ordered before the correction: the same case is rewritten for the tap, the electrician (c_C) gets at most one message (the job is withdrawn) and its order is cancelled, FlowFix is ordered, and the landlord, told the first quote is withdrawn, is asked about the tap. So the exact work_orders and sim_mutations lists are left out (they differ by path); message counts are ranges (tenant 3 or 4, landlord 1 to 4, electrician 0 or 1), and every path must end with the world case titled for the tap, FlowFix quoting £150 on its order, the landlord asked, and no message telling the tenant the request was cancelled (a correction is not a cancel). Note: a contractor that accepts without a scripted quote quotes £150 by default in the sim, so the landlord is asked and (silent, canned 'Noted' replies) may get one reminder.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_leo",
+        "role": "tenant",
+        "name": "Leo Fitzgerald"
+      },
+      "payload": {
+        "subject": "Kitchen",
+        "body": "The light in my kitchen isn't working, can you send someone please? Flat 8, 12 Holmleigh Avenue."
+      }
+    },
+    {
+      "at_ms": 7000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_leo",
+        "role": "tenant",
+        "name": "Leo Fitzgerald"
+      },
+      "payload": {
+        "subject": "Re: Kitchen - correction",
+        "body": "Sorry, I wrote that wrong. The light is fine, it was just the bulb and I've changed it. What I actually meant is the kitchen tap: it won't turn off fully and keeps running, even with the handle shut tight."
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_C": {
+      "response": "accept"
+    },
+    "c_A": {
+      "response": "accept"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_leo": {
+        "count": {
+          "min": 3,
+          "max": 4
+        },
+        "includes": ["FlowFix Plumbing Ltd"],
+        "excludes": ["request is cancelled", "cancelled this request"]
+      },
+      "landlord": {
+        "count": {
+          "min": 1,
+          "max": 4
+        },
+        "includes": ["tap"]
+      },
+      "c_C": {
+        "count": {
+          "max": 1
+        }
+      }
+    },
+    "world_cases": {
+      "case-1": {
+        "title_includes": ["tap"],
+        "title_excludes": ["light"],
+        "status": "open"
+      }
+    },
+    "world_work_orders": {
+      "c_A": {
+        "cost_estimate_gbp": 150
+      }
+    },
+    "reasons_include": ["QUOTE_NEEDS_APPROVAL"]
+  }
+}

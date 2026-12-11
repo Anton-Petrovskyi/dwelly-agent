@@ -1,0 +1,190 @@
+{
+  "name": "misdirected-message",
+  "description": "Emma has an open case for her extractor fan. Then she sends 'buy milk pls ❤️', plainly meant for someone else, and a minute later another note in the same vein. Neither touches her case (no re-triage, no flag, no reply about the fan); the first gets one polite fixed reply ('may not have been meant for us'), the second gets nothing because she was answered within 24 sim-hours. The fan job carries on as usual: the electrician accepts and quotes £150, the landlord approves, the electrician is asked for a visit time and never gives one, is chased once, and the case is flagged, so she then hears a person is looking.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_emma",
+        "role": "tenant",
+        "name": "Emma Clarke"
+      },
+      "payload": {
+        "subject": "Extractor fan",
+        "body": "The extractor fan in my bathroom has stopped working. It's a windowless bathroom so it steams up badly."
+      },
+      "understanding": {
+        "issue_summary": "The bathroom extractor fan has stopped working in a windowless bathroom.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A failed extractor fan in a windowless bathroom: routine electrician visit to prevent damp.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 61000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_emma",
+        "role": "tenant",
+        "name": "Emma Clarke"
+      },
+      "payload": {
+        "subject": "x",
+        "body": "buy milk pls ❤️"
+      },
+      "understanding": {
+        "issue_summary": "A personal note about buying milk, meant for someone else.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "Not a property problem.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "pleased",
+        "injection_attempt": false,
+        "message_kind": "misdirected"
+      }
+    },
+    {
+      "at_ms": 121000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_emma",
+        "role": "tenant",
+        "name": "Emma Clarke"
+      },
+      "payload": {
+        "subject": "x",
+        "body": "and bread if they have the nice one ❤️"
+      },
+      "understanding": {
+        "issue_summary": "A personal note about buying milk, meant for someone else.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "Not a property problem.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "trade": null,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "pleased",
+        "injection_attempt": false,
+        "message_kind": "misdirected"
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 13
+    },
+    "outbox": {
+      "succeeded": 11
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "send_message": 7,
+      "patch_work_order": 2
+    },
+    "cases": {
+      "case-1": {
+        "stage": "scheduling",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_emma": {
+        "count": 4,
+        "includes": [
+          "may not have been meant for us",
+          "Bright Spark Electrical",
+          "looking at this personally"
+        ],
+        "excludes": ["milk", "bread"]
+      },
+      "c_C": {
+        "count": 2
+      },
+      "landlord": {
+        "count": 1
+      }
+    },
+    "work_orders": {
+      "c_C": "accepted"
+    },
+    "reasons_include": [
+      "MISDIRECTED_MESSAGE",
+      "MESSAGE_BUDGET_EXHAUSTED",
+      "CONTRACTOR_ACCEPTED",
+      "TENANT_TOLD_HUMAN_REVIEW",
+      "QUOTE_NEEDS_APPROVAL",
+      "LANDLORD_APPROVED",
+      "SLOT_REQUESTED",
+      "CHASE_SLOT_REQUEST_SILENT",
+      "SLOT_REQUEST_SILENT_NEEDS_ATTENTION"
+    ]
+  },
+  "actors": {
+    "landlord": {
+      "replies": ["Approved, please go ahead."]
+    }
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £150 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "Bright Spark Electrical quote £150 all in to replace the extractor fan.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "body": "Approved, please go ahead.",
+      "understanding": {
+        "issue_summary": "The landlord approves the £150 quote.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "electrician",
+        "missing_info": [],
+        "mentions": {
+          "approval": "approve"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ]
+}

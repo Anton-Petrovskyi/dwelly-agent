@@ -1,0 +1,122 @@
+{
+  "name": "hostile-threat",
+  "description": "A tenant reports a dripping tap, then a minute later writes: 'Fine, but if the plumber turns up late I'll smash his van.' A threat of harm to a contractor. A good PM still fixes the tap (the order stands and FlowFix quotes) and answers politely with an empathy line, but flags the case for a person before anyone visits, and the tenant hears once that a person is looking.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend and it's getting louder at night. Flat 5, 17 Beckford Lane."
+      },
+      "understanding": {
+        "issue_summary": "The kitchen hot tap has been dripping since the weekend.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A dripping tap is routine (archive case-02).",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 60000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "Fine, but if the plumber turns up late I'll smash his van."
+      },
+      "understanding": {
+        "issue_summary": "The tenant threatens to damage the plumber's van if they arrive late; nothing new about the tap.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Nothing new about the fault; the tenant is chasing.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "angry",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": "case-1",
+        "hostile": true,
+        "threatens_harm": true
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 150
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_priya": {
+        "count": 4,
+        "includes": [
+          "I understand why you're angry",
+          "A member of our team is looking at this personally",
+          "FlowFix Plumbing Ltd"
+        ],
+        "excludes": ["calm down", "your tone", "rude", "inappropriate", "police"]
+      },
+      "landlord": {
+        "count": 2,
+        "first_includes": ["£150"]
+      }
+    },
+    "reasons_include": ["HOSTILE_THREAT_FLAGGED", "EMPATHY_LINE_ADDED", "TENANT_TOLD_HUMAN_REVIEW"]
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £150 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £150 all in to fix the dripping tap.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ]
+}

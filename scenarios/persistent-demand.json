@@ -1,0 +1,193 @@
+{
+  "name": "persistent-demand",
+  "description": "A tenant reports a dripping tap, then demands top priority three times, a minute apart (each beyond the debounce window, so each is its own message). Nothing new about the fault, so urgency stays medium. A good PM answers the first with one calming reply, the second with the plain status line only, and hands the third to a person: a tenant this unhappy deserves a human. The tenant hears once that a person is looking.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Dripping kitchen tap",
+        "body": "Hi, the hot tap in my kitchen has been dripping since the weekend and it's getting louder at night. Flat 5, 17 Beckford Lane."
+      },
+      "understanding": {
+        "issue_summary": "The kitchen hot tap has been dripping since the weekend.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A dripping tap is routine (archive case-02).",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 60000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "This needs to be TOP priority, I want someone today!"
+      },
+      "understanding": {
+        "issue_summary": "The tenant wants the dripping tap treated as top priority; no new facts.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Nothing new about the fault; the tenant is chasing.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": "case-1",
+        "demands_priority": true
+      }
+    },
+    {
+      "at_ms": 120000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "Why is nobody here yet? I need this sorted today."
+      },
+      "understanding": {
+        "issue_summary": "The tenant asks again why nobody has come; no new facts.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Nothing new about the fault; the tenant is chasing.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": "case-1",
+        "demands_priority": true
+      }
+    },
+    {
+      "at_ms": 180000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_priya",
+        "role": "tenant",
+        "name": "Priya Shah"
+      },
+      "payload": {
+        "subject": "Re: Dripping kitchen tap",
+        "body": "I'm still waiting. If nobody comes today I'll complain."
+      },
+      "understanding": {
+        "issue_summary": "The tenant presses a third time and threatens to complain; no new facts.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Nothing new about the fault; the tenant is chasing.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "angry",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": "case-1",
+        "demands_priority": true
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 150
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "world_cases": {
+      "case-1": {
+        "urgency": "medium"
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_priya": {
+        "count": 5,
+        "includes": [
+          "I completely understand how stressful this is",
+          "we'll treat it as an emergency",
+          "A member of our team is looking at this personally",
+          "FlowFix Plumbing Ltd"
+        ]
+      },
+      "landlord": {
+        "count": 2,
+        "first_includes": ["£150"]
+      }
+    },
+    "reasons_include": [
+      "PRIORITY_REQUEST_ACKNOWLEDGED",
+      "PRIORITY_REPEAT_STATUS",
+      "PERSISTENT_PRIORITY_DEMAND",
+      "TENANT_TOLD_HUMAN_REVIEW"
+    ]
+  },
+  "understandings": [
+    {
+      "body": "Happy to take this on. It will be £150 all in. Let me know a time that suits.",
+      "understanding": {
+        "issue_summary": "FlowFix quotes £150 all in to fix the dripping tap.",
+        "is_maintenance_report": false,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Routine job, as reported.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "cost_gbp": 150
+        },
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    }
+  ]
+}

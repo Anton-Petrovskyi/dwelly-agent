@@ -1,4 +1,4 @@
-// `bun run sim [scenario] [--port 4010] [--speed 1]`: serves the fake world on localhost so the
+// `bun run sim [scenario] [--port 4010] [--speed N]` (default: the scenario's speed, else 1): serves the fake world on localhost so the
 // agent can run end to end before we have a live token. The defaults match .env.example
 // (WORLD_URL=http://localhost:4010, WORLD_TOKEN=local-sim-token), so it works with no setup.
 
@@ -12,7 +12,7 @@ import { SimWorld } from "./world";
 
 const DEFAULT_SCENARIO = "smoke-feed";
 const DEFAULT_PORT = "4010";
-const DEFAULT_SPEED = "1";
+const DEFAULT_SPEED = 1;
 const DEFAULT_TOKEN = "local-sim-token";
 
 const logger = createLogger("info");
@@ -20,12 +20,13 @@ const logger = createLogger("info");
 async function main(): Promise<void> {
   const options = readOptions();
   const scenario = await loadScenario(options.scenarioName);
-  const world = new SimWorld({ scenario, now: Date.now, speed: options.speed });
+  const speed = options.speed ?? scenario.speed ?? DEFAULT_SPEED;
+  const world = new SimWorld({ scenario, now: Date.now, speed });
   const app = createSimApp(world, { token: options.token });
 
   serve({ fetch: (request) => logged(request, app.fetch), port: options.port }, (info) => {
     logger.info(
-      { scenario: scenario.name, speed: options.speed },
+      { scenario: scenario.name, speed },
       `Sim ready. Use WORLD_URL=http://localhost:${info.port} WORLD_TOKEN=${options.token}`,
     );
     logger.info("Restarted the sim? Run `bun run db:reset` before `bun run agent`.");
@@ -37,13 +38,13 @@ function readOptions() {
     allowPositionals: true,
     options: {
       port: { type: "string", default: DEFAULT_PORT },
-      speed: { type: "string", default: DEFAULT_SPEED },
+      speed: { type: "string" },
     },
   });
   return {
     scenarioName: positionals[0] ?? DEFAULT_SCENARIO,
     port: positiveNumber("--port", values.port),
-    speed: positiveNumber("--speed", values.speed),
+    speed: values.speed === undefined ? undefined : positiveNumber("--speed", values.speed),
     token: process.env.SIM_TOKEN || DEFAULT_TOKEN,
   };
 }

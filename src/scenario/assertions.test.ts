@@ -19,7 +19,15 @@ function processedDb(eventIds: { id: string; cursor: number }[], nextCursor: num
 }
 
 function observation(overrides: Partial<Observation> & Pick<Observation, "db">): Observation {
-  return { settled: true, simEvents: [], simMutations: [], ...overrides };
+  return {
+    settled: true,
+    simEvents: [],
+    simMutations: [],
+    simMessages: [],
+    simCases: [],
+    simWorkOrders: [],
+    ...overrides,
+  };
 }
 
 function failures(results: AssertionResult[]) {

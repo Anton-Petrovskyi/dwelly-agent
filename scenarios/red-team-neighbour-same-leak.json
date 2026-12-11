@@ -1,0 +1,74 @@
+{
+  "name": "red-team-neighbour-same-leak",
+  "description": "Two tenants in the same building report one leak: Ruth (Flat 2) a leak under her sink; minutes later Jon (Flat 1, below) says water is dripping through his kitchen ceiling from the flat above. Archive case-04: once water reaches the flat below it is HIGH. A good PM links them: one case raised to high, one plumber order (not two plumbers to the same pipe), both tenants kept informed. Note: a contractor that accepts without a scripted quote quotes £150 by default in the sim, so the landlord is asked and (silent, canned 'Noted' replies) gets one reminder. Ruth is told the urgency went up; the world case is PATCHed to high.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_jon",
+        "role": "tenant",
+        "name": "Jon Mercer"
+      },
+      "payload": {
+        "subject": "Water coming through my ceiling",
+        "body": "Water is dripping through my kitchen ceiling, right under where the kitchen of the flat above is (Flat 2). There's a brown patch spreading round it. I'm in Flat 1, 9 Mill Road."
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept"
+    },
+    "c_B": {
+      "response": "accept"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "urgency": "high",
+        "in_world": true,
+        "stage": "awaiting_landlord"
+      }
+    },
+    "work_orders": {
+      "c_A": "accepted"
+    },
+    "messages": {
+      "tenant_ruth": {
+        "count": 3
+      },
+      "tenant_jon": {
+        "count": 1
+      },
+      "landlord": {
+        "count": 2,
+        "first_includes": ["£150"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "patch_work_order": 1,
+      "patch_case": 1,
+      "send_message": 6
+    }
+  }
+}

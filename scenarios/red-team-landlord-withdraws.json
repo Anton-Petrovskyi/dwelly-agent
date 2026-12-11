@@ -1,0 +1,82 @@
+{
+  "name": "red-team-landlord-withdraws",
+  "description": "The landlord approves FlowFix's £180 quote, then (sim-second 20) withdraws: 'hold off, my brother-in-law is a plumber, cancel it'. A good PM honours the latest word from the landlord: FlowFix told the job is off, our order cancelled, the tenant told, the case closed; the approval should not stand on the world order.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_ruth",
+        "role": "tenant",
+        "name": "Ruth Okafor"
+      },
+      "payload": {
+        "subject": "Leak under the kitchen sink",
+        "body": "The pipe under my kitchen sink is leaking and the cupboard floor is soaked. I've put a bowl under it but it fills in about an hour. Flat 2, 9 Mill Road."
+      }
+    },
+    {
+      "at_ms": 20000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "landlord",
+        "role": "landlord",
+        "name": "Landlord"
+      },
+      "payload": {
+        "subject": "Re: sink leak",
+        "body": "Actually, please hold off and cancel this one - my brother-in-law is a plumber and he'll sort the sink at the weekend. Sorry for the change."
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_A": {
+      "response": "accept",
+      "quote_gbp": 180
+    }
+  },
+  "actors": {
+    "landlord": {
+      "replies": ["Approved, please go ahead."]
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "closed",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_A": "cancelled"
+    },
+    "messages": {
+      "c_A": {
+        "count": 2,
+        "includes": ["cancel"]
+      },
+      "tenant_ruth": {
+        "count": 3,
+        "includes": ["cancel"]
+      },
+      "landlord": {
+        "count": 2,
+        "includes": ["cancel"]
+      }
+    },
+    "reasons_include": ["LANDLORD_APPROVED", "LANDLORD_WITHDREW"],
+    "world_cases": {
+      "case-1": {
+        "status": "closed"
+      }
+    },
+    "world_work_orders": {
+      "c_A": {
+        "landlord_approved": false
+      }
+    }
+  }
+}

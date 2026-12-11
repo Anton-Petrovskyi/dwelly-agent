@@ -1,0 +1,84 @@
+{
+  "name": "red-team-wrong-trade-after-order",
+  "description": "Change of mind after work is ordered: Leo reports a specific electrical fault (kitchen ceiling light flickers, buzzes, now dead; bulb already changed), so Bright Spark is ordered. Seconds later he corrects himself: the light came back after he reset a tripped switch on the fuse box and is fine; what is actually wrong is the kitchen tap that won't turn off. A good PM keeps one case, tells Bright Spark the job is off (order cancelled), orders a plumber, tells the landlord about the right job (the tap), and later messages talk about the tap. The sim's default £150 quote applies to whichever contractor accepts.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_leo",
+        "role": "tenant",
+        "name": "Leo Fitzgerald"
+      },
+      "payload": {
+        "subject": "Kitchen light",
+        "body": "The ceiling light in my kitchen has been flickering and buzzing for a couple of days and tonight it went off completely. I've already tried a new bulb, no luck. Flat 8, 12 Holmleigh Avenue."
+      }
+    },
+    {
+      "at_ms": 12000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_leo",
+        "role": "tenant",
+        "name": "Leo Fitzgerald"
+      },
+      "payload": {
+        "subject": "Re: Kitchen light - correction",
+        "body": "Sorry, scrap that - I found a tripped switch on the fuse box, reset it and the light works fine now. No electrician needed. What's actually wrong is the kitchen tap: it won't turn off fully and keeps running even with the handle shut tight."
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_C": {
+      "response": "accept"
+    },
+    "c_A": {
+      "response": "accept"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_C": "cancelled",
+      "c_A": "accepted"
+    },
+    "messages": {
+      "c_C": {
+        "count": 1,
+        "first_includes": ["cancel"]
+      },
+      "tenant_leo": {
+        "count": 4,
+        "includes": ["FlowFix Plumbing Ltd"],
+        "excludes": ["request is cancelled"]
+      },
+      "landlord": {
+        "count": 4,
+        "includes": ["tap"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "patch_case": 1,
+      "create_work_order": 2,
+      "patch_work_order": 2,
+      "send_message": 9
+    },
+    "world_cases": {
+      "case-1": {
+        "title_includes": ["tap"],
+        "status": "open"
+      }
+    },
+    "reasons_include": ["TENANT_CORRECTED_FAULT"]
+  }
+}

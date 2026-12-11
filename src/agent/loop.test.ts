@@ -11,6 +11,7 @@ import {
   fakeClock,
   fakeWorld,
   freshDb,
+  NO_HOLD,
   outboxRows,
   silentLogger,
   tempDbPath,
@@ -20,17 +21,22 @@ import {
 import { recentTraces, tracesFor } from "../trace/store";
 import type { OutboxIntent } from "../world/outbox-types";
 import { storeBatch } from "./event-store";
-import { AGENT_HANDLERS, type HandlerRegistry } from "./handlers";
+import type { HandlerRegistry } from "./handlers";
 import { runLoop } from "./loop";
 import { OUTCOME_STEPS } from "./process";
 import { createAgentRuntime } from "./runtime";
+import type { TurnWork } from "./turn-work";
 
+/** The loop's plumbing is under test here, so every event goes to discovery. */
+const DISCOVERY_ONLY: HandlerRegistry = {};
+const NO_TURN_WORK: TurnWork = async () => {};
 // Distinct from every backoff step, so a sleep of this length means "the loop is idle".
 const IDLE_POLL_MS = 250;
 const config = testConfig({ POLL_INTERVAL_MS: String(IDLE_POLL_MS) });
 
 type RunOptions = {
   handlers?: HandlerRegistry;
+  turnWork?: TurnWork;
   /** Stops the loop at its first sleep for which this returns true; default: the first idle one. */
   stopAt?: (ms: number, sleeps: number[]) => boolean;
 };
@@ -43,14 +49,13 @@ async function runLoopOn(path: string, answer: Answer, options: RunOptions = {})
   const { db, close } = openDb(path);
   const clock = fakeClock();
   const world = fakeWorld(answer);
-  const handlers = options.handlers ?? AGENT_HANDLERS;
+  const handlers = options.handlers ?? DISCOVERY_ONLY;
   const logger = silentLogger;
   const runtime = createAgentRuntime({
     config,
     db,
     now: clock.now,
     logger,
-    handlers,
     fetch: world.fetch,
   });
   const stop = new AbortController();
@@ -61,7 +66,8 @@ async function runLoopOn(path: string, answer: Answer, options: RunOptions = {})
     if (stopAt(ms, sleeps)) stop.abort();
   };
   try {
-    await runLoop({ ...runtime, sleep }, stop.signal);
+    const turnWork = options.turnWork ?? NO_TURN_WORK;
+    await runLoop({ ...runtime, handlers, turnWork, sleep, hold: NO_HOLD }, stop.signal);
   } finally {
     close();
   }
@@ -147,6 +153,31 @@ describe("runLoop", () => {
     expect(failed?.data).toEqual({ outcome: "failed", error: "Error: kaput" });
   });
 
+  it("sends each event's messages before handling the next event, oldest first", async () => {
+    const path = tempDbPath();
+    const feed = [worldEvent("evt_1", 1, { type: "say" }), worldEvent("evt_2", 2, { type: "say" })];
+    let sent = 0;
+    const sentBeforeHandling: number[] = [];
+    const answer: Answer = (request) => {
+      if (request.method === "GET") return answerFromFeed(feed)(request);
+      sent += 1;
+      return Response.json({ id: `msg_${sent}` }, { status: 201 });
+    };
+    const say = { subject: "Update", body: "We are on it." };
+    const handlers: HandlerRegistry = {
+      say: async (_event, ctx) => {
+        sentBeforeHandling.push(sent);
+        ctx.enqueue("message", { kind: "send_message", request: { actorId: "t_1", body: say } });
+        return { outcome: "handled" };
+      },
+    };
+
+    await runLoopOn(path, answer, { handlers });
+
+    expect(sentBeforeHandling).toEqual([0, 1]);
+    expect(sent).toBe(2);
+  });
+
   it("backs off 1s, 2s, 4s while reads fail, then carries on", async () => {
     const path = tempDbPath();
     let failuresLeft = 3;
@@ -176,6 +207,22 @@ describe("runLoop", () => {
 
     expect(requests.map((request) => request.method)).toEqual(["GET", "POST"]);
     expect(outboxRows(freshDb(path))).toMatchObject([{ status: "succeeded" }]);
+  });
+
+  it("does the turn's own work while the feed is down, and a throw in it is traced, not fatal", async () => {
+    const path = tempDbPath();
+    const feedDown: Answer = () => new Response("unavailable", { status: 503 });
+    let turns = 0;
+    const turnWork: TurnWork = async () => {
+      turns += 1;
+      throw new Error("timer bug");
+    };
+
+    await runLoopOn(path, feedDown, { turnWork, stopAt: (_ms, sleeps) => sleeps.length === 2 });
+
+    expect(turns).toBe(2);
+    const failed = recentTraces(freshDb(path), 10).filter((t) => t.step === "turn_work.failed");
+    expect(failed[0]?.data).toEqual({ error: "Error: timer bug" });
   });
 
   it("rests between polls when the world only re-delivers events it already sent", async () => {
@@ -224,5 +271,5 @@ describe("runLoop", () => {
 function enqueueOn(path: string, intent: OutboxIntent) {
   const db = freshDb(path);
   const deps = { config, db, now: fakeClock().now, logger: silentLogger };
-  return createAgentRuntime({ ...deps, handlers: AGENT_HANDLERS }).outbox.enqueue(intent);
+  return createAgentRuntime(deps).outbox.enqueue(intent);
 }

@@ -1,0 +1,31 @@
+{
+  "name": "hours-question",
+  "description": "A tenant asks 'what are your working hours?' before saying anything else. A good PM answers the question (we're here 24/7; emergencies straight away, the rest at the next suitable slot) and invites the problem. Code reads it (GREETING_FILTERED, SERVICE_HOURS_REPLIED): no model call, no case.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_ivy", "role": "tenant", "name": "Ivy Moss" },
+      "payload": { "body": "what are your working hours?" }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "model_calls": 0,
+    "cases": {},
+    "messages": {
+      "tenant_ivy": {
+        "count": 1,
+        "first_includes": [
+          "Hi Ivy,",
+          "We're here 24/7 for repairs",
+          "What's going on at your home?"
+        ],
+        "excludes": ["0800 111 999"]
+      }
+    },
+    "sim_mutations": { "send_message": 1 },
+    "reasons_include": ["GREETING_FILTERED", "SERVICE_HOURS_REPLIED"]
+  }
+}

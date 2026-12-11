@@ -1,0 +1,37 @@
+{
+  "name": "greeting-only",
+  "description": "A new tenant opens with 'hello anybody here?' and nothing else, then, five sim-minutes later, 'hello?' again. A good PM answers at once, warmly, and asks what the problem is, instead of a robotic 'what's wrong?' or a rude 'we only do repairs'. Code reads a bare greeting itself (GREETING_FILTERED): no model call, no case. The fixed reply goes out once per sender per 24 sim-hours, so the repeat gets none (MESSAGE_BUDGET_EXHAUSTED).",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_leo", "role": "tenant", "name": "Leo Grant" },
+      "payload": { "body": "hello anybody here?" }
+    },
+    {
+      "at_ms": 301000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": { "id": "tenant_leo", "role": "tenant", "name": "Leo Grant" },
+      "payload": { "body": "hello?" }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "model_calls": 0,
+    "cases": {},
+    "messages": {
+      "tenant_leo": {
+        "count": 1,
+        "first_includes": [
+          "Hi Leo,",
+          "this is Dwelly maintenance",
+          "What's the problem at your home?"
+        ]
+      }
+    },
+    "sim_mutations": { "send_message": 1 },
+    "reasons_include": ["GREETING_FILTERED", "GREETING_REPLIED", "MESSAGE_BUDGET_EXHAUSTED"]
+  }
+}

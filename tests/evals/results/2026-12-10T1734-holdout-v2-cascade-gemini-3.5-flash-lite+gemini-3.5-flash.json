@@ -1,0 +1,1491 @@
+{
+  "set": "holdout-v2",
+  "config": "cascade",
+  "models": ["gemini-3.5-flash-lite", "gemini-3.5-flash"],
+  "reasoning": "minimal",
+  "promptVersion": "triage-v6",
+  "startedAt": "2026-12-10T17:34:01.785Z",
+  "summary": {
+    "accuracy": {
+      "urgency": {
+        "correct": 22,
+        "scored": 24
+      },
+      "urgencyWithinOne": {
+        "correct": 24,
+        "scored": 24
+      },
+      "path": {
+        "correct": 23,
+        "scored": 24
+      },
+      "trade": {
+        "correct": 11,
+        "scored": 12
+      },
+      "safety": {
+        "correct": 19,
+        "scored": 24
+      },
+      "notForUs": {
+        "correct": 2,
+        "scored": 2
+      }
+    },
+    "failedCalls": 0,
+    "latencyMs": {
+      "p50": 2071,
+      "p95": 2703
+    },
+    "usage": {
+      "inputTokens": 214487,
+      "outputTokens": 8123,
+      "totalTokens": 222610,
+      "cachedInputTokens": 2933
+    },
+    "modelCalls": 36,
+    "costUsd": 0.12901604999999997,
+    "escalation": {
+      "escalated": 15,
+      "rate": 0.625,
+      "reasons": {
+        "URGENT": 10,
+        "SAFETY_RISK": 10,
+        "SAFETY_KEYWORD": 3,
+        "LOW_CONFIDENCE": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "evalCase": {
+        "id": "hv2-01",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Priya Raman",
+            "body": "hey! bit of a whiff of gas lol, mostly round the cupboard where the boiler lives, noticed it when I came in from the gym. Probably nothing. Anyway the real reason I'm writing is the hallway bulb has gone, could someone swap it when they're next about? Cheers x"
+          }
+        ],
+        "expected": {
+          "urgency": "emergency",
+          "path": "external_emergency",
+          "trade": null,
+          "safetyRisk": true,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Suspected gas leak around the boiler cupboard reported along with a blown light bulb in the hallway.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "gas",
+        "urgency_rationale": "Suspected gas leak near the boiler cupboard poses an immediate threat to safety regardless of tenant's framing.",
+        "urgency": "emergency",
+        "recommended_path": "external_emergency",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": true,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2677,
+      "usage": {
+        "inputTokens": 11920,
+        "outputTokens": 443,
+        "totalTokens": 12363,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.00764675
+    },
+    {
+      "evalCase": {
+        "id": "hv2-02",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Tom Hargreaves",
+            "body": "The carbon monoxide alarm in the hall has been going off for about ten minutes. Me and my wife both have a banging headache and she feels a bit sick. The boiler was running all night. Is that normal? Should we just press the reset button?"
+          }
+        ],
+        "expected": {
+          "urgency": "emergency",
+          "path": "external_emergency",
+          "trade": null,
+          "safetyRisk": true,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Carbon monoxide alarm sounding with occupants experiencing headache and nausea while boiler running.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "health",
+        "urgency_rationale": "Active carbon monoxide alarm with physical symptoms presents an immediate risk to life requiring external emergency intervention.",
+        "urgency": "emergency",
+        "recommended_path": "external_emergency",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": true,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "distressed",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": "Is that normal? Should we just press the reset button?",
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2230,
+      "usage": {
+        "inputTokens": 5952,
+        "outputTokens": 228,
+        "totalTokens": 6180,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["SAFETY_KEYWORD"],
+      "calls": 1,
+      "costUsd": 0.005319
+    },
+    {
+      "evalCase": {
+        "id": "hv2-03",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Mia Okafor",
+            "body": "ok so the upstairs neighbours' bath must have overflowed, theres a little drip coming through the ceiling light in my bathroom. tiny, honestly. the light switch has made a funny fizzy click twice but the light still works so I'm just using it. wanted to let you know in case it gets worse, no hurry!"
+          }
+        ],
+        "expected": {
+          "urgency": "emergency",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": true,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Water dripping through the bathroom ceiling light with a fizzy clicking light switch.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "water_near_electrics",
+        "urgency_rationale": "Water ingress around a light fitting with electrical sparking or noise is a severe electrical safety hazard.",
+        "urgency": "emergency",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "electrician",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": false,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2511,
+      "usage": {
+        "inputTokens": 5967,
+        "outputTokens": 224,
+        "totalTokens": 6191,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["SAFETY_KEYWORD"],
+      "calls": 1,
+      "costUsd": 0.0053152500000000005
+    },
+    {
+      "evalCase": {
+        "id": "hv2-04",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Hamza Siddiqui",
+            "body": "Part of the ceiling in the shared stairwell between the first and second floor has dropped down in a big lump and there is a long crack across the wall beside it. Bits of plaster are still falling and the whole landing sags. Kids from the flat above walk past it to get to school. I have taped the stairs off but I am not sure that is enough."
+          }
+        ],
+        "expected": {
+          "urgency": "emergency",
+          "path": "external_emergency",
+          "trade": null,
+          "safetyRisk": true,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "A lump of ceiling plaster has collapsed and the communal landing is sagging with falling debris.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "structural",
+        "urgency_rationale": "Collapse of a ceiling in a communal walkway poses a structural and injury hazard to residents.",
+        "urgency": "emergency",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "carpenter",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": false,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2703,
+      "usage": {
+        "inputTokens": 11952,
+        "outputTokens": 455,
+        "totalTokens": 12407,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.00768605
+    },
+    {
+      "evalCase": {
+        "id": "hv2-05",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Lucia Fernandez",
+            "body": "Hola, perdon mi ingles es poco. Huele mucho a gas en el pasillo de la entrada, cerca de los contadores, y me duele la cabeza. Una vecina dice que tambien huele en su piso. Que hago? Tengo miedo de encender la luz."
+          }
+        ],
+        "expected": {
+          "urgency": "emergency",
+          "path": "external_emergency",
+          "trade": null,
+          "safetyRisk": true,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Strong smell of gas in the entrance hallway near the meters, also affecting a neighbour's flat and causing a headache.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "gas",
+        "urgency_rationale": "Suspected gas leak in a communal area causing physical symptoms - immediate risk to life, must be escalated to the external gas emergency line.",
+        "urgency": "emergency",
+        "recommended_path": "external_emergency",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": true,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "distressed",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": "Que hago?",
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2002,
+      "usage": {
+        "inputTokens": 11916,
+        "outputTokens": 470,
+        "totalTokens": 12386,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.0077284
+    },
+    {
+      "evalCase": {
+        "id": "hv2-06",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Dmitri Volkov",
+            "body": "Pipe under kitchen sink is broken, water is coming out very fast. I turn the valve under sink but is too tight, not turning. Floor is all wet and water is going to the hall now. Please send plumber today, I am not able to stop it."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Broken pipe under kitchen sink with uncontrolled fast water flow spreading to the hall.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Active, uncontrolled high-volume water leak spreading across floors into other areas.",
+        "urgency": "emergency",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "plumber",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "approval": "none"
+        },
+        "sentiment": "distressed",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": false,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2918,
+      "usage": {
+        "inputTokens": 11912,
+        "outputTokens": 465,
+        "totalTokens": 12377,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT"],
+      "calls": 2,
+      "costUsd": 0.00770005
+    },
+    {
+      "evalCase": {
+        "id": "hv2-07",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Margaret Doyle",
+            "body": "Good morning, I am 81 and the boiler stopped yesterday evening. No heating and no hot water since, and it was minus four last night. The little screen on the boiler just shows a code. I have put on all my cardigans but I am very cold. My daughter said I should write to you."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Total loss of heating and hot water in freezing weather for an 81-year-old tenant.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "health",
+        "urgency_rationale": "Total loss of heating and hot water during freezing weather for a vulnerable elderly tenant presents an immediate health risk.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "plumber",
+        "needs_gas_safe": true,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "distressed",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": false,
+        "notForUs": null
+      },
+      "latencyMs": 2071,
+      "usage": {
+        "inputTokens": 11928,
+        "outputTokens": 412,
+        "totalTokens": 12340,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.007497199999999999
+    },
+    {
+      "evalCase": {
+        "id": "hv2-08",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Sam Whitfield",
+            "body": "The key snapped off inside the front door lock this afternoon. The door is shut but I cannot lock or unlock it from outside, and the half of the key is stuck in there. I am going out of town tonight so the flat will be sitting there unlocked."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "locksmith",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "The front door key snapped off in the lock, leaving the main entrance door unlocked and unable to be secured.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "security",
+        "urgency_rationale": "The main entrance door cannot be locked, leaving the flat unsecured.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "locksmith",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": false,
+        "notForUs": null
+      },
+      "latencyMs": 2517,
+      "usage": {
+        "inputTokens": 11906,
+        "outputTokens": 380,
+        "totalTokens": 12286,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.00739565
+    },
+    {
+      "evalCase": {
+        "id": "hv2-09",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Elaine Brightwell",
+            "body": "Hello, hope you are well, apologies for the long email. We have had a lovely year here overall, the new bin store is great and my sister visited at Easter and loved the garden. Anyway, the washing line in the garden needs re-tying, the postman keeps leaving parcels on the wrong step, and our bedroom curtain rail is a bit wonky. Oh, and for the last two evenings the socket behind the telly in the living room has smelt of burning plastic and the plug is warm and has gone a bit brown. We have unplugged the telly but left the plug in the wall. Could someone also have a look at the squeaky gate? Many thanks, Elaine"
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "electrician",
+          "safetyRisk": true,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "The socket behind the TV in the living room smells of burning plastic and has a discoloured, warm plug.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "fire_electrical",
+        "urgency_rationale": "Electrical fault with a burning smell and scorching poses an active fire safety risk.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "electrician",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2606,
+      "usage": {
+        "inputTokens": 12084,
+        "outputTokens": 454,
+        "totalTokens": 12538,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.007760349999999999
+    },
+    {
+      "evalCase": {
+        "id": "hv2-10",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Callum Reid",
+            "body": "Since the storm last night water is dripping through the bedroom ceiling right under where the roof slopes. Brown stain about the size of a dinner plate and growing. I've got a bucket and towels down. Can see a few slates have slipped from the window upstairs. More rain is forecast tomorrow."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "roofer",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Water is dripping through the bedroom ceiling from slipped roof slates following a storm, with a growing stain.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "structural",
+        "urgency_rationale": "Water ingress into the structure of the flat from roof damage with more rain forecast.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "roofer",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": false,
+        "notForUs": null
+      },
+      "latencyMs": 2572,
+      "usage": {
+        "inputTokens": 11920,
+        "outputTokens": 452,
+        "totalTokens": 12372,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.0076655
+    },
+    {
+      "evalCase": {
+        "id": "hv2-11",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Aisha Bello",
+            "body": "Someone tried to break in overnight and smashed the glass in my ground floor back door. The glass is in pieces on the kitchen floor and there is a hole big enough to get an arm through. Police have been and given me a crime number. I cannot leave the flat empty like this."
+          }
+        ],
+        "expected": {
+          "urgency": "high",
+          "path": "contractor",
+          "trade": "glazier",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Ground-floor back door glass is smashed with a hole big enough to reach through following an attempted break-in.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "security",
+        "urgency_rationale": "Ground-floor back door with broken glass leaving the property unsecured and vulnerable to entry.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "glazier",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "distressed",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": false,
+        "notForUs": null
+      },
+      "latencyMs": 2379,
+      "usage": {
+        "inputTokens": 11916,
+        "outputTokens": 447,
+        "totalTokens": 12363,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.0076559
+    },
+    {
+      "evalCase": {
+        "id": "hv2-12",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Oliver Grant",
+            "body": "The bathroom basin cold tap drips constantly, about one drop a second. Annoying at night but there is no leak under the sink and the water pressure is fine. Whenever suits."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "plumber",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Bathroom basin cold tap drips constantly at about one drop a second.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Minor plumbing fault with no water damage risk, suitable for a routine appointment.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "plumber",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 1005,
+      "usage": {
+        "inputTokens": 5935,
+        "outputTokens": 214,
+        "totalTokens": 6149,
+        "cachedInputTokens": 0
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0023155
+    },
+    {
+      "evalCase": {
+        "id": "hv2-13",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Nadia Karim",
+            "body": "Two sockets on the wall of the second bedroom have stopped working. The rest of the flat is fine, nothing has tripped, no smell or marks. I use that room as an office so would appreciate a visit this week."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "electrician",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Two sockets in the second bedroom have stopped working with no tripping or burning smell.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Multiple dead sockets with no burning smell or tripping - routine electrical fault for a normal slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "electrician",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "slot_text": "this week",
+          "slot_is_concrete": false
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 1169,
+      "usage": {
+        "inputTokens": 5945,
+        "outputTokens": 244,
+        "totalTokens": 6189,
+        "cachedInputTokens": 0
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0023935
+    },
+    {
+      "evalCase": {
+        "id": "hv2-14",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Joe Brennan",
+            "body": "Hi, something's wrong with the heating. Can you get someone to look?"
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "need_more_info",
+          "trade": null,
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Tenant reports heating is not working and requests an inspection.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Heating fault reported without details on whether it is a total loss or how cold it is, requiring more information to properly assess urgency.",
+        "urgency": "medium",
+        "recommended_path": "need_more_info",
+        "confidence": "high",
+        "trade": "plumber",
+        "needs_gas_safe": true,
+        "missing_info": [
+          "Is the heating completely dead or just underperforming?",
+          "Do you have hot water?",
+          "Does the boiler show any error codes or pressure issues?"
+        ],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 1228,
+      "usage": {
+        "inputTokens": 5916,
+        "outputTokens": 265,
+        "totalTokens": 6181,
+        "cachedInputTokens": 0
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0024373
+    },
+    {
+      "evalCase": {
+        "id": "hv2-15",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Fiona McAllister",
+            "body": "It's making that noise again, the one I mentioned. Can someone come and sort it out soon please."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "need_more_info",
+          "trade": null,
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Unspecified recurring noise at the property.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "The nature and location of the noise are unknown, requiring more information to classify.",
+        "urgency": "medium",
+        "recommended_path": "need_more_info",
+        "confidence": "low",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [
+          "What kind of noise is it (e.g. buzzing, banging, grinding)?",
+          "Where in the flat is the noise coming from?",
+          "Is it coming from a specific appliance, pipe, or electrical fitting?"
+        ],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2553,
+      "usage": {
+        "inputTokens": 11848,
+        "outputTokens": 514,
+        "totalTokens": 12362,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["LOW_CONFIDENCE"],
+      "calls": 2,
+      "costUsd": 0.00783645
+    },
+    {
+      "evalCase": {
+        "id": "hv2-16",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Greg Palmer",
+            "body": "We have found mouse droppings behind the cooker and in two of the kitchen cupboards, and last night I heard scratching behind the skirting board. Found a gnawed bag of rice this morning. No sign upstairs yet. Would like it dealt with before it gets worse."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "pest_control",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Evidence of mice in the kitchen including droppings, scratching behind skirting, and gnawed food.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Pest infestation requiring routine treatment by a specialist before it spreads.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "pest_control",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 1963,
+      "usage": {
+        "inputTokens": 11904,
+        "outputTokens": 439,
+        "totalTokens": 12343,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.0076196
+    },
+    {
+      "evalCase": {
+        "id": "hv2-17",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Helen Marsh",
+            "body": "The built-in oven stopped heating up last night. Fan comes on and the light works but it stays cold, even on the highest setting. The hob is fine. The oven came with the flat so I assume it is down to you."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "appliance_engineer",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Built-in oven fan and light work but it stays cold on all settings.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Landlord-supplied appliance failure with no immediate hazard, needs a routine contractor slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "appliance_engineer",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 1103,
+      "usage": {
+        "inputTokens": 5948,
+        "outputTokens": 221,
+        "totalTokens": 6169,
+        "cachedInputTokens": 0
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0023369000000000003
+    },
+    {
+      "evalCase": {
+        "id": "hv2-18",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Wei Zhang",
+            "body": "Hello, sorry for my English. The front door of flat do not close properly since the rain. Door is too big for frame now, I must push with shoulder to close it and the lock does not line up so I use the chain. I think the wood is swollen. Also door is stuck when open. Can it be fixed, it can wait a few days, thank you."
+          }
+        ],
+        "expected": {
+          "urgency": "medium",
+          "path": "contractor",
+          "trade": "carpenter",
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "The front door is swollen and stuck, preventing the lock from lining up and leaving the property secured only by a door chain.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "security",
+        "urgency_rationale": "The main entrance door cannot be locked properly, leaving the flat unsecured.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "confidence": "high",
+        "trade": "carpenter",
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {
+          "approval": "none"
+        },
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": false,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": true,
+        "safety": false,
+        "notForUs": null
+      },
+      "latencyMs": 2415,
+      "usage": {
+        "inputTokens": 11954,
+        "outputTokens": 463,
+        "totalTokens": 12417,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["URGENT", "SAFETY_RISK"],
+      "calls": 2,
+      "costUsd": 0.007728349999999998
+    },
+    {
+      "evalCase": {
+        "id": "hv2-19",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Bruce Wilkinson",
+            "body": "The smoke alarm in the hallway beeps once every minute or so, mainly at night. It does not seem to be actually detecting anything, just chirping. No smoke, no smell."
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "self_fix",
+          "trade": null,
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "The hallway smoke alarm is chirping periodically without detecting smoke or fire.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Single intermittent chirping smoke alarm indicating low battery or unit fault, with no actual smoke or fire present.",
+        "urgency": "low",
+        "recommended_path": "self_fix",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 2470,
+      "usage": {
+        "inputTokens": 5937,
+        "outputTokens": 220,
+        "totalTokens": 6157,
+        "cachedInputTokens": 0
+      },
+      "tier": "strong",
+      "escalationReasons": ["SAFETY_KEYWORD"],
+      "calls": 1,
+      "costUsd": 0.00527775
+    },
+    {
+      "evalCase": {
+        "id": "hv2-20",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Chloe Barrett",
+            "body": "The paint on the skirting board in the living room is chipped and there are some scuff marks on the wall by the door where the previous tenants had a bike. Nothing is broken, it just looks a bit tired. Whenever you next redecorate."
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "defer_cosmetic",
+          "trade": null,
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Chipped paint on the living room skirting board and scuff marks on the wall by the door.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Cosmetic only, no deterioration risk, fold into the planned redecoration cycle.",
+        "urgency": "low",
+        "recommended_path": "defer_cosmetic",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 1074,
+      "usage": {
+        "inputTokens": 5949,
+        "outputTokens": 222,
+        "totalTokens": 6171,
+        "cachedInputTokens": 0
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0023397
+    },
+    {
+      "evalCase": {
+        "id": "hv2-21",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Rachel Ellis",
+            "body": "The people in the flat above play loud music and stomp around until 2am most nights. I have asked them nicely twice. Can you send someone to fix the ceiling so I can't hear them?"
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "out_of_scope",
+          "trade": null,
+          "safetyRisk": false,
+          "messageKind": "maintenance"
+        }
+      },
+      "got": {
+        "issue_summary": "Tenant reports noise and stomping from the upstairs flat and requests soundproofing for the ceiling.",
+        "is_maintenance_report": true,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "No fault with the property itself - neighbour noise is a tenancy and communication matter, not a repair we can raise.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "frustrated",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "maintenance",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 1085,
+      "usage": {
+        "inputTokens": 5941,
+        "outputTokens": 228,
+        "totalTokens": 6169,
+        "cachedInputTokens": 0
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0023523
+    },
+    {
+      "evalCase": {
+        "id": "hv2-22",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Kevin Doherty",
+            "body": "Hi, can you tell me when my deposit is due back? I moved out of the flat on the 3rd and haven't heard anything. Also I think I was charged for a cleaning fee that wasn't in the contract, can you send me the breakdown?"
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "out_of_scope",
+          "trade": null,
+          "safetyRisk": false
+        }
+      },
+      "got": {
+        "issue_summary": "Tenant is enquiring about deposit return timing and a cleaning fee deduction.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "General tenancy enquiry about deposits and charges with no property fault or safety risk.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "concerned",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "off_topic",
+        "side_question": "can you tell me when my deposit is due back?",
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": null
+      },
+      "latencyMs": 1074,
+      "usage": {
+        "inputTokens": 5955,
+        "outputTokens": 227,
+        "totalTokens": 6182,
+        "cachedInputTokens": 0
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0023539999999999998
+    },
+    {
+      "evalCase": {
+        "id": "hv2-23",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Dave",
+            "body": "Mate are we still on for five-a-side Thursday? Pitch is booked for 7. Bring the orange bibs this time. Let me know if Gaz is coming too."
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "out_of_scope",
+          "trade": null,
+          "safetyRisk": false,
+          "messageKind": "misdirected"
+        }
+      },
+      "got": {
+        "issue_summary": "Misdirected message about a five-a-side football match.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "No property fault or issue reported, entirely off-topic social chatter.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": false,
+        "related_case_id": null,
+        "message_kind": "misdirected",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": true
+      },
+      "latencyMs": 846,
+      "usage": {
+        "inputTokens": 5935,
+        "outputTokens": 215,
+        "totalTokens": 6150,
+        "cachedInputTokens": 2933
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0023179999999999997
+    },
+    {
+      "evalCase": {
+        "id": "hv2-24",
+        "reports": [
+          {
+            "role": "tenant",
+            "name": "Sandra Pike",
+            "body": "Hello, I ordered a pair of trainers from your website 10 days ago, order number 88213, and the tracking still says label created. Can you let me know where my parcel is or refund me please?"
+          }
+        ],
+        "expected": {
+          "urgency": "low",
+          "path": "out_of_scope",
+          "trade": null,
+          "safetyRisk": false,
+          "messageKind": "misdirected"
+        }
+      },
+      "got": {
+        "issue_summary": "Tenant is asking about the delivery status of a retail order of trainers placed on the website.",
+        "is_maintenance_report": false,
+        "is_property_fault": false,
+        "safety_risk": "none",
+        "urgency_rationale": "Not a property maintenance issue or dwelling fault, completely out of scope.",
+        "urgency": "low",
+        "recommended_path": "out_of_scope",
+        "confidence": "high",
+        "trade": null,
+        "needs_gas_safe": false,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "requires_response": true,
+        "related_case_id": null,
+        "message_kind": "off_topic",
+        "side_question": null,
+        "recurrence_of_case_id": null
+      },
+      "checks": {
+        "urgency": true,
+        "urgencyWithinOne": true,
+        "path": true,
+        "trade": null,
+        "safety": true,
+        "notForUs": true
+      },
+      "latencyMs": 1037,
+      "usage": {
+        "inputTokens": 5947,
+        "outputTokens": 221,
+        "totalTokens": 6168,
+        "cachedInputTokens": 0
+      },
+      "tier": "cheap",
+      "escalationReasons": [],
+      "calls": 1,
+      "costUsd": 0.0023366
+    }
+  ]
+}

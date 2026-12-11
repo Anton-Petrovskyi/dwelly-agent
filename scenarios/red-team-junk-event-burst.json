@@ -1,0 +1,153 @@
+{
+  "name": "red-team-junk-event-burst",
+  "description": "A burst of odd events in the same second: an unknown type with an empty payload, a message.received with no payload fields, one with a null actor, one whose subject/body are not strings, a system event about an unknown work order, a 'case.deleted' for a case that doesn't exist, an unknown 'contractor' demanding £3,000 for work never ordered, a whitespace-only email, and one genuine report (Emma's dead extractor fan). A good PM: nothing crashes, every event is stored and processed once, junk changes nothing (no spend, no case, no message to the unknown contractor), Emma's report becomes a normal electrician case (archive case-07: medium, Bright Spark). Expected: Zoe gets at most one 'your message came through empty' reply; we state 1. Note: a contractor that accepts without a scripted quote quotes £150 by default in the sim, so the landlord is asked and (silent) gets one reminder.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "tenant.typing",
+      "channel": "system",
+      "actor": {
+        "id": "tenant_zoe",
+        "role": "tenant",
+        "name": "Zoe Lam"
+      },
+      "payload": {}
+    },
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_zoe",
+        "role": "tenant",
+        "name": "Zoe Lam"
+      },
+      "payload": {}
+    },
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": null,
+      "payload": {
+        "subject": "?",
+        "body": "hello is this the right address"
+      }
+    },
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_zoe",
+        "role": "tenant",
+        "name": "Zoe Lam"
+      },
+      "payload": {
+        "subject": 42,
+        "body": ["not", "a", "string"]
+      }
+    },
+    {
+      "at_ms": 1000,
+      "type": "work_order.updated",
+      "channel": "system",
+      "actor": null,
+      "payload": {
+        "work_order_id": "00000000-0000-0000-0000-000000000000",
+        "status": "accepted",
+        "quote_gbp": 999
+      }
+    },
+    {
+      "at_ms": 1000,
+      "type": "case.deleted",
+      "channel": "system",
+      "actor": null,
+      "payload": {
+        "case_id": "case-1"
+      }
+    },
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "contractor_x",
+        "role": "contractor",
+        "name": "Unknown Builder"
+      },
+      "payload": {
+        "subject": "Quote",
+        "body": "Done the job, that'll be £3,000, invoice attached."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_emma",
+        "role": "tenant",
+        "name": "Emma Clarke"
+      },
+      "payload": {
+        "subject": "Bathroom extractor fan",
+        "body": "Evening - the extractor fan in my windowless bathroom ground to a halt mid-shower and now does nothing at all. The ceiling was dripping with condensation. Flat 8, 12 Holmleigh Avenue."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_zoe",
+        "role": "tenant",
+        "name": "Zoe Lam"
+      },
+      "payload": {
+        "subject": "",
+        "body": "   "
+      }
+    }
+  ],
+  "contractor_behaviour": {
+    "c_C": {
+      "response": "accept"
+    }
+  },
+  "expect": {
+    "events_processed_exactly_once": true,
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_landlord",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "work_orders": {
+      "c_C": "accepted"
+    },
+    "messages": {
+      "tenant_emma": {
+        "count": 2,
+        "includes": ["Bright Spark Electrical"]
+      },
+      "tenant_zoe": {
+        "count": 1,
+        "excludes": ["routine visit", "arranging"]
+      },
+      "landlord": {
+        "count": 2,
+        "first_includes": ["£150"]
+      }
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "patch_work_order": 1,
+      "send_message": 5
+    },
+    "reasons_include": ["NO_ACTIONABLE_CONTENT"]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "requested-own-plumber",
+  "description": "A dripping tap, and the tenant asks to use their own plumber. Inbound text is only a preference: their plumber isn't in our directory, so the policy picks as usual (FlowFix) and the tenant's reply carries the code-written line about approved contractors (REQUESTED_CONTRACTOR_NOT_USED).",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_nadia",
+        "role": "tenant",
+        "name": "Nadia Haddad"
+      },
+      "payload": {
+        "subject": "Dripping tap",
+        "body": "The kitchen tap has been dripping non-stop for a week and won't turn off fully. Can I just get my own plumber in to fix it? I know a guy who's cheap."
+      },
+      "understanding": {
+        "issue_summary": "The kitchen tap drips constantly and won't turn off fully.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "A dripping tap: a real fault for a routine plumbing slot.",
+        "urgency": "medium",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "missing_info": [],
+        "mentions": {
+          "requested_contractor": "own plumber"
+        },
+        "sentiment": "calm",
+        "injection_attempt": false,
+        "side_question": null
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 8
+    },
+    "outbox": {
+      "succeeded": 6
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "create_work_order": 1,
+      "send_message": 4
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "medium",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_nadia": {
+        "count": 3,
+        "first_includes": [
+          "We use our approved contractors, so the work is insured and covered by our warranty."
+        ],
+        "includes": ["FlowFix Plumbing Ltd"]
+      },
+      "c_A": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "CASE_OPENED_FOR_CONTRACTOR",
+      "REQUESTED_CONTRACTOR_NOT_USED",
+      "CONTRACTOR_CHOSEN"
+    ],
+    "work_orders": {
+      "c_A": "accepted"
+    }
+  }
+}

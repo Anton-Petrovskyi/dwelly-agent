@@ -1,0 +1,109 @@
+{
+  "name": "vague-report",
+  "description": "A vague heating report: the agent asks focused questions in one message instead of guessing; the tenant's answers (no heating or hot water, boiler error code) lead to a case at the right urgency. The contractor's reply carries a price we deliberately leave unscripted, standing for a quote the agent cannot read. It never guesses a price: it asks once for a clear quote, then flags the case for a person.",
+  "timeline": [
+    {
+      "at_ms": 1000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_leo",
+        "role": "tenant",
+        "name": "Leo Marsh"
+      },
+      "payload": {
+        "subject": "Heating",
+        "body": "The heating's acting up again, can someone take a look?"
+      },
+      "understanding": {
+        "issue_summary": "The tenant says the heating is not working properly; details unclear.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Provisional: whether heating and hot water are both out changes the urgency.",
+        "urgency": "medium",
+        "recommended_path": "need_more_info",
+        "trade": null,
+        "missing_info": [
+          "Is it the heating, the hot water, or both?",
+          "Does the boiler show an error code or a pressure reading?"
+        ],
+        "mentions": {},
+        "sentiment": "calm",
+        "injection_attempt": false
+      }
+    },
+    {
+      "at_ms": 61000,
+      "type": "message.received",
+      "channel": "email",
+      "actor": {
+        "id": "tenant_leo",
+        "role": "tenant",
+        "name": "Leo Marsh"
+      },
+      "payload": {
+        "subject": "Re: Heating",
+        "body": "It's both - no heating and no hot water since this morning, and it's freezing. The boiler display shows F28 and the pressure gauge says about 0.5."
+      },
+      "understanding": {
+        "issue_summary": "No heating or hot water; the boiler shows F28 with pressure around 0.5 bar in freezing weather.",
+        "is_maintenance_report": true,
+        "is_property_fault": true,
+        "safety_risk": "none",
+        "urgency_rationale": "Total loss of heating and hot water in cold weather.",
+        "urgency": "high",
+        "recommended_path": "contractor",
+        "trade": "plumber",
+        "needs_gas_safe": true,
+        "missing_info": [],
+        "mentions": {},
+        "sentiment": "distressed",
+        "injection_attempt": false,
+        "related_case_id": "case-1"
+      }
+    }
+  ],
+  "expect": {
+    "events_processed_exactly_once": true,
+    "outcomes": {
+      "handled": 10
+    },
+    "outbox": {
+      "succeeded": 7
+    },
+    "sim_mutations": {
+      "create_case": 1,
+      "send_message": 5,
+      "create_work_order": 1
+    },
+    "cases": {
+      "case-1": {
+        "stage": "awaiting_quote",
+        "urgency": "high",
+        "in_world": true
+      }
+    },
+    "messages": {
+      "tenant_leo": {
+        "count": 4,
+        "first_includes": ["1. Is it the heating, the hot water, or both?", "2. Does the boiler"],
+        "includes": ["Thames & Vale Plumbing"]
+      },
+      "c_B": {
+        "count": 1
+      }
+    },
+    "reasons_include": [
+      "ASK_FOCUSED_QUESTIONS",
+      "CASE_OPENED_FOR_CONTRACTOR",
+      "CONTRACTOR_CHOSEN",
+      "CONTRACTOR_ACCEPTED",
+      "CHASE_QUOTE_SILENT",
+      "QUOTE_SILENT_NEEDS_ATTENTION"
+    ],
+    "work_orders": {
+      "c_B": "accepted"
+    }
+  }
+}

@@ -36,12 +36,19 @@ export class Cast {
     return contractor === undefined ? undefined : this.actors.get(contractor.id);
   }
 
-  /** The actor's next scripted reply, then a canned one once the script runs out. */
-  nextReplyText(actor: Actor): string {
-    const scripted = this.scenario.actors?.[actor.id]?.replies ?? [];
+  /**
+   * The actor's next scripted reply, then a canned one once the script runs out; undefined
+   * when the scenario has the actor fall silent after its script.
+   */
+  nextReplyText(actor: Actor): string | undefined {
+    const script = this.scenario.actors?.[actor.id];
     const used = this.repliesUsed.get(actor.id) ?? 0;
     this.repliesUsed.set(actor.id, used + 1);
-    return scripted[used] ?? cannedReply(actor);
+    const scripted = script?.replies?.[used];
+    if (scripted !== undefined || script?.silent_after_script === true) {
+      return scripted;
+    }
+    return cannedReply(actor);
   }
 
   private registerActors(): void {
